@@ -183,10 +183,17 @@ export const funerariaSchema = {
   name: "Funerária Costa",
   url: "https://grupocosta.online/funeraria",
   parentOrganization: { "@id": "https://grupocosta.online/#organization" },
-  telephone: "+555121294040",
+  // A linha de voz da Funerária é o 0800. O (51) 98121-1131 só responde por
+  // WhatsApp e por isso não entra como `telephone`.
+  telephone: "0800 000 4356",
+  openingHours: "Mo-Su 00:00-23:59",
+  // Matriz em Taquari; filiais em Tabaí e Nova Santa Rita.
+  areaServed: ["Taquari", "Tabaí", "Nova Santa Rita"],
+  // Antes estava "Travessa Quatro de Julho, 30" — o endereço das
+  // Ambulâncias. A matriz da Funerária é na Rua 14 de Julho, 30.
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Travessa Quatro de Julho, 30",
+    streetAddress: "Rua 14 de Julho, 30",
     addressLocality: "Taquari",
     addressRegion: "RS",
     postalCode: "95860-000",
@@ -194,12 +201,16 @@ export const funerariaSchema = {
   },
 };
 
+// `Cemetery`, não `FuneralHome`: o Memorial da Paz é um cemitério ecumênico
+// luterano administrado pelo Grupo Costa desde 2018, não uma casa funerária.
 export const memorialSchema = {
   "@context": "https://schema.org",
-  "@type": "FuneralHome",
+  "@type": "Cemetery",
   "@id": "https://grupocosta.online/memorial#business",
   name: "Memorial da Paz",
+  alternateName: "Cemitério Ecumênico Luterano",
   url: "https://grupocosta.online/memorial",
+  image: "https://grupocosta.online/memorial/portao.webp",
   parentOrganization: { "@id": "https://grupocosta.online/#organization" },
   telephone: "+555121294040",
   address: {
@@ -209,4 +220,17 @@ export const memorialSchema = {
     addressRegion: "RS",
     addressCountry: "BR",
   },
+};
+
+// Serviço de cremação pet da Funerária Costa — não é empresa à parte, por
+// isso `Service` com `provider` apontando para a Funerária.
+export const memorias4PatasSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://grupocosta.online/memorias-4-patas#service",
+  name: "Memórias de 4 Patas",
+  serviceType: "Cremação pet",
+  url: "https://grupocosta.online/memorias-4-patas",
+  provider: { "@id": "https://grupocosta.online/funeraria#business" },
+  areaServed: "Taquari e região, RS",
 };

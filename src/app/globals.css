@@ -4,6 +4,11 @@
    classes arbitrárias inválidas como `bg-[url(...)]` no build/dev. */
 @source "../**/*.{js,jsx,ts,tsx}";
 
+/* Ver o script no <head> do layout.js. */
+html[data-cookies] [data-cookie-banner] {
+  display: none;
+}
+
 html {
     scroll-behavior: auto;
     cursor: default;
@@ -187,6 +192,41 @@ select {
     /* O `amb-traco` (onda de SVG deslizando de lado) foi removido: o monitor
        agora é um canvas com feixe e decaimento, em `PulseLine.jsx`. A translação
        constante era justamente o que deixava o efeito sem vida. */
+
+    /* ======================================================================
+       MEMORIAL DA PAZ
+       Paleta amostrada do logotipo oficial: verde de mata e dourado. Não é a
+       mesma família da Funerária (papel e tinta) nem a das Ambulâncias
+       (carvão e laranja) — aqui o assunto é jardim, permanência e silêncio.
+       ====================================================================== */
+
+    .mp {
+        --mata: #15251b;
+        --mata-clara: #1d3226;
+        --dourado: #b89860;
+        --dourado-suave: #d4bd8e;
+        --clara: #ece9e2;
+    }
+
+    /* Serifada leve, como na Funerária, mas em caixa alta e com espaçamento
+       largo: é o gesto do próprio logotipo, que trata o nome como inscrição. */
+    .mp-display {
+        font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+        font-weight: 300;
+        letter-spacing: -0.015em;
+        line-height: 1.08;
+        font-variation-settings: "SOFT" 40, "opsz" 120;
+    }
+
+    /* Inscrição: caixa alta, tracking muito aberto. O logotipo faz isso em
+       "CEMITÉRIO ECUMÊNICO LUTERANO", e é o que dá o tom lapidar da página. */
+    .mp-inscricao {
+        font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.34em;
+        line-height: 1.6;
+    }
 
     /* Grão fino sobre toda a página — dá peso de impresso ao fundo chapado. */
     .fc-grain::after {

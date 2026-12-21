@@ -28,7 +28,10 @@ export default function CookieConsent() {
     setConsent("rejected");
   };
 
-  const showBanner = hydrated && consent === "pending";
+  // O aviso sai já no HTML do servidor (e na hidratação, para bater com
+  // ele); quem já respondeu nem chega a vê-lo, porque o script no <head>
+  // marca o <html> e o CSS esconde. Depois da hidratação, o estado manda.
+  const showBanner = !hydrated || consent === "pending";
 
   return (
     <>
@@ -43,6 +46,7 @@ export default function CookieConsent() {
 
       {showBanner ? (
         <div
+          data-cookie-banner
           className="pointer-events-none fixed inset-x-0 bottom-0 z-[50000] flex justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
           role="region"
           aria-label="Aviso de cookies"
@@ -69,10 +73,11 @@ export default function CookieConsent() {
                   id="cookie-consent-desc"
                   className="mt-1.5 text-xs leading-relaxed text-white/55 md:text-[13px]"
                 >
-                  Utilizamos cookies e ferramentas de medição de audiência para
-                  melhorar sua experiência e entender como o site é usado. Você
-                  pode aceitar ou recusar o uso desses cookies não essenciais.
-                  Saiba mais na{" "}
+                  {/* Texto curto de propósito: o banner aparece depois da
+                      hidratação e, longo, virava o maior elemento da tela no
+                      celular (o LCP da página inteira). */}
+                  Usamos cookies de medição para entender como o site é usado.
+                  Você pode aceitar ou recusar. Saiba mais na{" "}
                   <Link
                     href="/politica-de-privacidade"
                     className="text-white/80 underline underline-offset-2 hover:text-white"

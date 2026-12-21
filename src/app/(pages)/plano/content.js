@@ -301,3 +301,113 @@ export const FAQS = [
     r: "Nossa rede de parceiros abrange diversas cidades, incluindo Taquari, Lajeado, Estrela, Montenegro, Venâncio Aires, Porto Alegre, Tabaí, Teutônia.",
   },
 ];
+
+/**
+ * "Monte sua família" — quem pode entrar como dependente, tirado do que os
+ * próprios planos dizem: o Topázio cobre "cônjuge, filho(a) ou pais"; o
+ * Esmeralda "inclui sogros, sobrinhos e tios"; o Diamante é a "família
+ * completa". `ampliado` marca quem só entra a partir do Esmeralda.
+ */
+export const MEMBROS = [
+  { id: "conjuge", nome: "Cônjuge", max: 1, ampliado: false },
+  { id: "filhos", nome: "Filhos", max: 6, ampliado: false },
+  { id: "pais", nome: "Pais", max: 2, ampliado: false },
+  { id: "sogros", nome: "Sogros", max: 2, ampliado: true },
+  { id: "sobrinhos", nome: "Sobrinhos", max: 6, ampliado: true },
+  { id: "tios", nome: "Tios", max: 6, ampliado: true },
+];
+
+/**
+ * O plano que a empresa quer vender: o Esmeralda, mesmo para quem vai usar
+ * sozinho, por causa dos benefícios (ambulância gratuita, auxílio funeral
+ * maior, rede regional). É ele que o hero destaca e que o simulador indica
+ * até 4 dependentes.
+ */
+export const PLANO_FOCO = "esmeralda";
+
+/**
+ * Plano indicado para uma família.
+ *
+ * Até 4 dependentes: o Esmeralda (decisão comercial — ver PLANO_FOCO). De 5 a
+ * 6: o Diamante, o único que cabe. Mais de 6 não cabe em nenhum: devolve
+ * `plano: null` e a página manda falar com a central.
+ *
+ * `alternativa` é o Topázio quando ele também serviria (até 1 dependente,
+ * sem sogros/sobrinhos/tios). A página mostra isso numa linha discreta —
+ * esconder a opção mais barata seria enganar quem só precisa do básico.
+ */
+export function planoIndicado(contagem) {
+  const total = MEMBROS.reduce((t, m) => t + (contagem[m.id] || 0), 0);
+  const ampliado = MEMBROS.some((m) => m.ampliado && contagem[m.id] > 0);
+  const porId = (id) => PLANOS.find((p) => p.id === id);
+  const foco = porId(PLANO_FOCO);
+  const topazio = porId("topazio");
+  const diamante = porId("diamante");
+
+  let plano = null;
+  if (total <= foco.dependentes) plano = foco;
+  else if (total <= diamante.dependentes) plano = diamante;
+
+  const alternativa =
+    plano === foco && total <= topazio.dependentes && !ampliado ? topazio : null;
+  return { plano, total, alternativa };
+}
+
+/** "39,99" → 39.99 */
+const valor = (preco) => parseFloat(preco.replace(".", "").replace(",", "."));
+const reais = (n) =>
+  n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/**
+ * O argumento do Esmeralda, montado só com números que já estão nos planos:
+ * quanto custa a mais que o Topázio e quantas vezes o auxílio funeral é
+ * maior. Se os preços mudarem em PLANOS, isto acompanha sozinho.
+ */
+export function argumentoFoco() {
+  const foco = PLANOS.find((p) => p.id === PLANO_FOCO);
+  const base = PLANOS.find((p) => p.id === "topazio");
+  const diferenca = valor(foco.preco) - valor(base.preco);
+  const funeralFoco = valor(foco.comparaveis.funeral.replace("R$", "").trim());
+  const funeralBase = valor(base.comparaveis.funeral.replace("R$", "").trim());
+  const vezes = funeralBase ? Math.round((funeralFoco / funeralBase) * 10) / 10 : null;
+  return {
+    plano: foco,
+    diferenca: reais(diferenca),
+    vezesFuneral: vezes,
+    // Os três pontos que o Esmeralda tem e o Topázio não, em formato curto
+    // (número + rótulo) para caber lado a lado. A condição da ambulância NÃO
+    // some: vai em `nota`, que a página mostra embaixo — "gratuita" sem
+    // "em emergências no perímetro urbano" seria prometer mais do que o
+    // plano dá.
+    destaques: [
+      {
+        valor: (foco.comparaveis.ambulancia.match(/\d+h/) || ["24h"])[0],
+        rotulo: "Ambulância gratuita*",
+      },
+      {
+        valor: foco.comparaveis.funeral.replace(/,00$/, ""),
+        rotulo: "Auxílio funeral",
+      },
+      {
+        valor: "Regional",
+        rotulo: `Rede ${foco.comparaveis.rede.toLowerCase()}`,
+      },
+    ],
+    nota: `*${foco.comparaveis.ambulanciaDetalhe}.`,
+  };
+}
+
+/**
+ * Cidades da área de abrangência com coordenadas reais (graus decimais),
+ * para o mapa esquemático da rede. Taquari é a sede.
+ */
+export const MAPA_CIDADES = [
+  { nome: "Taquari", lat: -29.7997, lon: -51.8644, sede: true },
+  { nome: "Lajeado", lat: -29.4669, lon: -51.9614, rotulo: "esquerda" },
+  { nome: "Estrela", lat: -29.5019, lon: -51.9603, rotulo: "abaixo-esquerda" },
+  { nome: "Teutônia", lat: -29.4483, lon: -51.8044 },
+  { nome: "Venâncio Aires", lat: -29.6143, lon: -52.1932 },
+  { nome: "Tabaí", lat: -29.643, lon: -51.683 },
+  { nome: "Montenegro", lat: -29.6884, lon: -51.4613 },
+  { nome: "Porto Alegre", lat: -30.0346, lon: -51.2177 },
+];

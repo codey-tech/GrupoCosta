@@ -1,0 +1,883 @@
+/*
+ * Funerária Costa — "Vigília".
+ *
+ * CSS Module: fica só nesta rota, não pesa nas outras páginas. Classes de
+ * módulo não estão em camada do Tailwind, então NÃO misture utilitário do
+ * Tailwind no mesmo elemento que uma destas classes para mudar a mesma
+ * propriedade — o módulo ganha.
+ */
+
+.raiz {
+  --noite: #0d0c0b;
+  --noite-2: #15130f;
+  --cera: #efe6d6;
+  --cera-2: #b9ad99;
+  --ouro: #c9a36a;
+  --papel: #f1ede5;
+  --tinta: #17140f;
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-geist-sans), system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+  --margem: clamp(20px, 5vw, 72px);
+  /* Coluna de texto: deixa livre a margem onde a vela pousa no desktop. */
+  --coluna-esq: clamp(20px, 14vw, 220px);
+
+  position: relative;
+  background: var(--noite);
+  color: var(--cera);
+  font-family: var(--sans);
+  overflow-x: clip; /* clip, nunca hidden: hidden mata o sticky do amanhecer */
+}
+
+/* ---------- Comuns ---------- */
+
+.rotulo,
+.rotuloEscuro {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cera-2);
+}
+.rotuloEscuro {
+  color: #6f6555;
+}
+
+.marcador {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ouro);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.marcador::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.secao {
+  position: relative;
+  padding: clamp(96px, 16vh, 180px) var(--margem) clamp(72px, 12vh, 140px)
+    var(--coluna-esq);
+}
+
+.titulo {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+  font-size: clamp(30px, 4.2vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  max-width: 18ch;
+  margin-bottom: clamp(40px, 7vh, 80px);
+}
+
+.nota {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cera-2);
+  max-width: 44ch;
+}
+
+.seta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ouro);
+}
+
+/* ---------- Topo ---------- */
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px var(--margem);
+  color: #fff;
+  /* Atravessa a noite e o papel sem trocar de cor por código. */
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.topo a {
+  pointer-events: auto;
+}
+.topoMarca {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.1;
+}
+.topoMarca span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+.topoNav {
+  display: none;
+  gap: 28px;
+  font-size: 13px;
+}
+.topoNav a {
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.topoNav a:hover {
+  opacity: 1;
+}
+.topoTel {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 9px 16px;
+  white-space: nowrap;
+}
+.topoTel span {
+  opacity: 0.6;
+  margin-right: 6px;
+}
+@media (min-width: 1024px) {
+  .topoNav {
+    display: flex;
+  }
+}
+
+/* ---------- Vela ---------- */
+
+.velaPalco {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: 2vh;
+  width: 180px;
+  height: 460px;
+  margin-left: -90px;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.velaEscala {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  scale: 0.78;
+}
+@media (max-height: 760px) {
+  .velaEscala {
+    scale: 0.62;
+  }
+}
+/* No celular os dois botões ocupam o pé do hero: a vela fica acima deles,
+   menor, entre a frase e os botões. */
+@media (max-width: 767px) {
+  .velaPalco {
+    bottom: 214px;
+  }
+  .velaEscala {
+    scale: 0.4;
+  }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .velaEscala {
+    scale: 0.28;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr auto;
+  justify-items: center;
+  text-align: center;
+  padding: 96px var(--margem) 5vh;
+  isolation: isolate;
+}
+.heroLuz {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* O chão iluminado pela vela. A opacidade segue o tremor da chama
+     (--brilho vem do canvas); só opacidade, então não repinta. */
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 82%,
+    rgba(255, 176, 96, 0.16),
+    rgba(255, 150, 70, 0.05) 55%,
+    transparent 75%
+  );
+  opacity: var(--brilho, 0.9);
+  pointer-events: none;
+}
+.heroLocal {
+  grid-row: 2;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cera-2);
+  margin-bottom: 26px;
+}
+.heroTitulo {
+  grid-row: 3;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-size: clamp(54px, 11vw, 168px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #f6ecda;
+}
+.heroTitulo em {
+  font-style: italic;
+  color: var(--ouro);
+}
+.heroFrase {
+  grid-row: 4;
+  align-self: start;
+  margin-top: 28px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(17px, 1.6vw, 22px);
+  color: var(--cera-2);
+}
+.heroAcoes {
+  grid-row: 5;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.acao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  width: fit-content;
+}
+.acao strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 34px);
+  letter-spacing: -0.01em;
+  color: #f6ecda;
+  border-bottom: 1px solid rgba(201, 163, 106, 0.5);
+  padding-bottom: 4px;
+  transition: border-color 0.3s;
+}
+.acao:hover strong {
+  border-color: var(--ouro);
+}
+.acaoDireita {
+  text-align: right;
+  align-items: flex-end;
+}
+@media (max-width: 767px) {
+  .heroTitulo {
+    font-size: 19vw;
+  }
+  .heroTitulo em {
+    display: block;
+  }
+  .hero {
+    grid-template-rows: 1fr auto auto auto 1fr auto;
+    padding-bottom: 32px;
+  }
+  .heroAcoes {
+    grid-row: 6;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    /* A vela fica no meio, atrás: os botões ganham fundo para ler bem. */
+    position: relative;
+    z-index: 6;
+  }
+  .acao,
+  .acaoDireita {
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+    background: rgba(13, 12, 11, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(239, 230, 214, 0.14);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .acao strong {
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* ---------- A Funerária ---------- */
+
+.apresentacao {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 96, "SOFT" 50;
+  font-size: clamp(26px, 3.4vw, 52px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  max-width: 24ch;
+  color: #f6ecda;
+}
+.apresentacao p + p {
+  margin-top: 0.8em;
+}
+.apresentacaoPe {
+  margin-top: clamp(40px, 6vh, 72px);
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cera-2);
+}
+
+/* ---------- Serviços ---------- */
+
+.servicos {
+  list-style: none;
+  border-top: 1px solid rgba(239, 230, 214, 0.14);
+}
+.servico {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(239, 230, 214, 0.14);
+}
+.servicoN {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ouro);
+  padding-top: 8px;
+}
+.servicoCabeca h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  color: #f6ecda;
+}
+.servicoTexto {
+  grid-column: 2;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cfc4b2;
+  max-width: 46ch;
+}
+.servicoFoto {
+  grid-column: 2;
+  position: relative;
+  width: min(220px, 60%);
+  aspect-ratio: 3 / 4;
+  margin-top: 12px;
+}
+@media (min-width: 1024px) {
+  .servico {
+    grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1fr) 150px;
+    align-items: start;
+    gap: 24px;
+  }
+  .servicoTexto,
+  .servicoFoto {
+    grid-column: auto;
+  }
+  .servicoTexto {
+    padding-top: 10px;
+  }
+  .servicoFoto {
+    width: 150px;
+    margin-top: 0;
+  }
+}
+
+/* ---------- Luz sobre a foto ---------- */
+
+.luz {
+  --r: 0%;
+  position: relative;
+  overflow: hidden;
+  background: var(--noite-2);
+}
+.luz img {
+  object-fit: cover;
+}
+.luz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 70%,
+    transparent var(--r),
+    rgba(13, 12, 11, 0.94) calc(var(--r) + 38%)
+  );
+}
+
+/* ---------- Estrutura ---------- */
+
+.estrutura {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 12vh, 140px);
+}
+.estruturaItem {
+  display: grid;
+  gap: 28px;
+}
+.estruturaFoto {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+.estruturaItem[data-contain] .estruturaFoto {
+  aspect-ratio: 750 / 313;
+  max-width: 720px;
+  background: #000;
+}
+.estruturaItem[data-contain] .estruturaFoto img {
+  object-fit: contain;
+}
+.estruturaTexto h3,
+.estruturaSo h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.08;
+  margin: 10px 0 14px;
+  color: #f6ecda;
+}
+.estruturaTexto p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #cfc4b2;
+  max-width: 44ch;
+}
+.estruturaSo {
+  border-top: 1px solid rgba(239, 230, 214, 0.14);
+  padding-top: 28px;
+}
+@media (min-width: 1024px) {
+  .estruturaItem {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 56px;
+  }
+}
+
+/* ---------- Coroas ---------- */
+
+.coroas {
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 1024px) {
+  .coroas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 72px;
+    align-items: center;
+  }
+}
+.coroaPalco {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+.coroaFoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  scale: 0.96;
+  transition: opacity 0.7s ease, scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.coroaFoto[data-ativa] {
+  opacity: 1;
+  scale: 1;
+}
+.fita {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 64%;
+  rotate: -14deg;
+  padding: 12px 20px 11px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #fbf6ea 0%,
+    #efe3cb 48%,
+    #e4d5b8 52%,
+    #f7efdf 100%
+  );
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: #8a6a35;
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 24;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: clamp(12px, 1.25vw, 16px);
+  line-height: 1.3;
+  transition: opacity 0.4s;
+}
+.fita small {
+  display: block;
+  font-size: 0.72em;
+  letter-spacing: 0.22em;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+.fita[data-vazia] {
+  opacity: 0.55;
+}
+.fita[data-vazia] span {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+.coroaNome {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--cera-2);
+}
+.coroaNome em {
+  color: #f6ecda;
+}
+
+.coroaForm {
+  display: grid;
+  gap: 22px;
+}
+.coroaLista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.coroaLista legend {
+  margin-bottom: 12px;
+}
+.coroaOpcao {
+  cursor: pointer;
+}
+.coroaOpcao input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.coroaOpcao span {
+  display: inline-block;
+  border: 1px solid rgba(239, 230, 214, 0.22);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 14px;
+  color: #cfc4b2;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.coroaOpcao input:checked + span {
+  background: var(--cera);
+  color: var(--tinta);
+  border-color: var(--cera);
+}
+.coroaOpcao input:focus-visible + span {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
+}
+.campo {
+  display: grid;
+  gap: 8px;
+}
+.campo .rotulo {
+  display: flex;
+  justify-content: space-between;
+}
+.campo i {
+  font-style: normal;
+  opacity: 0.7;
+}
+.campo input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(239, 230, 214, 0.25);
+  padding: 8px 0 10px;
+  color: #f6ecda;
+  font-family: var(--serif);
+  font-size: 20px;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.3s;
+}
+.campo input:focus {
+  border-color: var(--ouro);
+}
+.botaoClaro {
+  justify-self: start;
+  margin-top: 8px;
+  background: var(--cera);
+  color: var(--tinta);
+  border-radius: 999px;
+  padding: 15px 26px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.botaoClaro:hover {
+  background: #fff;
+}
+
+/* ---------- Memoriais ---------- */
+
+.memoriais {
+  display: grid;
+  gap: 56px;
+}
+@media (min-width: 768px) {
+  .memoriais {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+.memorial {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.memorial h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.05;
+  color: #f6ecda;
+}
+.memorial p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cfc4b2;
+  max-width: 42ch;
+}
+.memorialFoto,
+.memorialMarca {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 14px;
+}
+.memorialMarca {
+  display: grid;
+  place-items: center;
+  background: #efe4d3;
+  color: #b9703f;
+}
+.memorial .seta {
+  margin-top: 6px;
+  transition: letter-spacing 0.4s;
+}
+.memorial:hover .seta {
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Amanhecer ---------- */
+
+.amanhecer {
+  position: relative;
+  height: 210vh;
+}
+/*
+ * O céu tem três camadas sobre a noite, cada uma com a opacidade guiada pela
+ * rolagem: a hora azul, a luz quente do horizonte e o papel do dia. Misturar
+ * direto noite → papel passava por um cinza morto no meio do caminho.
+ */
+.ceu {
+  --dia: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--noite);
+  color: color-mix(in oklab, var(--cera), var(--tinta) calc(var(--dia) * 100%));
+}
+.horaAzul,
+.horizonte,
+.papel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.horaAzul {
+  background: linear-gradient(180deg, #121521 0%, #2a2a3d 55%, #5b4b55 100%);
+}
+.horizonte {
+  background: linear-gradient(180deg, #4f4a5e 0%, #b88f84 52%, #f1c79c 100%);
+}
+.papel {
+  background: var(--papel);
+}
+.sol {
+  position: absolute;
+  left: 50%;
+  bottom: -38vh;
+  width: 150vmax;
+  height: 92vh;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(255, 222, 170, 0.95),
+    rgba(250, 200, 145, 0.5) 30%,
+    rgba(241, 237, 229, 0) 66%
+  );
+  pointer-events: none;
+}
+.manha {
+  position: relative;
+  text-align: center;
+  padding: 0 var(--margem);
+}
+.manha .rotulo {
+  color: inherit;
+  opacity: 0.6;
+}
+.manhaTitulo {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 20px 0 26px;
+}
+.manhaFrase {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(17px, 1.6vw, 22px);
+  opacity: 0.75;
+}
+
+/* ---------- Contato (dia) ---------- */
+
+.contato {
+  position: relative;
+  z-index: 6; /* acima da vela */
+  background: var(--papel);
+  color: var(--tinta);
+  padding: clamp(72px, 12vh, 140px) var(--margem) 48px var(--coluna-esq);
+}
+.contatoGrade {
+  display: grid;
+  gap: 64px;
+}
+@media (min-width: 1024px) {
+  .contatoGrade {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+  }
+}
+.contatoTel {
+  display: block;
+  width: fit-content;
+  margin: 16px 0 10px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(44px, 6.4vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.contatoNota {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5d5547;
+  max-width: 40ch;
+}
+.contatoZap {
+  display: block;
+  width: fit-content;
+  margin: 40px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 30px);
+  border-bottom: 1px solid #a98850;
+  padding-bottom: 3px;
+}
+.unidades {
+  list-style: none;
+  display: grid;
+  gap: 36px;
+  align-content: start;
+}
+.unidades li {
+  border-top: 1px solid rgba(23, 20, 15, 0.14);
+  padding-top: 20px;
+}
+.unidades h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 30px;
+  margin: 8px 0 8px;
+}
+.unidades p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4a4337;
+  margin-bottom: 12px;
+}
+.unidades a {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #8a6a35;
+}
+.rodape {
+  margin-top: clamp(80px, 14vh, 160px);
+  padding-top: 28px;
+  border-top: 1px solid rgba(23, 20, 15, 0.14);
+  color: #4a4337;
+}
+
+/* ---------- Sem movimento ---------- */
+/* A vela fica no hero, sem acompanhar a página; o amanhecer já é dia. */
+@media (prefers-reduced-motion: reduce) {
+  .velaPalco {
+    position: absolute;
+    bottom: auto;
+    top: calc(100svh - 470px);
+  }
+  .amanhecer {
+    height: auto;
+  }
+  .ceu {
+    position: relative;
+    min-height: 80svh;
+  }
+}

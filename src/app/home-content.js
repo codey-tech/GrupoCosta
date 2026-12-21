@@ -12,101 +12,84 @@
 // nova aqui: se a Funerária mudar de papel para outro tom, a home muda junto,
 // senão ela passa a prometer uma coisa e entregar outra.
 //
-// AS IMAGENS EM /public/home ESTÃO TODAS EM 1760×990. A do Plano é um quadro
-// extraído de `/hero.mp4`.
+// As fotos dos territórios ficam em /public/home (1760×990).
 
 /**
- * As cinco unidades, na ordem do arco de uma vida:
+ * As unidades, na ordem do arco de uma vida:
  * prevenção → cuidado → urgência → despedida → memória.
  *
  * Não é ordem de importância comercial nem alfabética. É a ordem em que uma
- * família encontra o Grupo Costa ao longo do tempo.
+ * família encontra o Grupo Costa ao longo do tempo. O Memórias de 4 Patas
+ * entra como linha menor sob a Funerária, porque é um serviço dela.
  *
- * `acento` — realce do nome no hover (pousa sobre papel ou carvão da home).
- * `entrada` — cor da cortina ao sair da home. Tem que ser a mesma do preloader
- * ou do primeiro frame da página de destino, senão o salto fica visível
- * (ex.: dourado na home → preto no loader da Funerária).
+ * O NOME DE CADA UNIDADE É DESENHADO COMO NA PÁGINA DELA (`HomeNome.jsx`):
+ * Plano e Centro Clínico na Geist pesada/leve, Ambulâncias na Archivo em
+ * caixa-alta, a Funerária com o lockup FUNERÁRIA leve + COSTA pesado e a
+ * pomba, o Memorial com o monograma e Fraunces espaçada.
+ *
+ * `acento` — realce do nome no hover. No lado claro é a cor da página um grau
+ * mais fechada (pousa sobre papel); no escuro, a cor da página.
+ * `entrada` — cor que inunda a tela ao sair da home. Tem que ser a cor do
+ * primeiro quadro da página de destino, senão o salto aparece.
  */
 export const UNIDADES = [
   {
     id: "plano",
-    foto: "/home/plano.webp",
-    fotoAlt: "Família reunida ao entardecer.",
     href: "/plano",
     nome: "Plano Costa",
-    curto: "Plano",
     momento: "Prevenção",
     frase:
       "Assistência familiar com rede credenciada, ambulância 24h e auxílio funeral.",
-    acento: "#6d28d9",
-    entrada: "#fafafa",
-    fonte: "var(--font-geist-sans)",
-    peso: "800",
-    italico: true,
+    acento: "#7e22ce",
+    entrada: "#fbf9f6",
   },
   {
     id: "centro-clinico",
-    foto: "/home/centro-clinico.webp",
-    fotoAlt: "Fachada do Centro Clínico Costa iluminada ao anoitecer.",
     href: "/centro-clinico",
     nome: "Centro Clínico Costa",
-    curto: "Centro Clínico",
     momento: "Cuidado",
     frase:
       "Consultas médicas, especialidades e exames, com atendimento humanizado.",
-    acento: "#0e7490",
-    entrada: "#FDF9EE",
-    fonte: "var(--font-geist-sans)",
-    peso: "800",
-    italico: false,
+    acento: "#a16207",
+    entrada: "#fdf9ee",
   },
   {
     id: "ambulancias",
-    foto: "/home/ambulancias.webp",
-    fotoAlt: "Frota de ambulâncias da Costa enfileirada em dia de sol.",
     href: "/ambulancias",
     nome: "Costa Ambulâncias",
-    curto: "Ambulâncias",
     momento: "Urgência",
     frase: "Remoções e transporte de pacientes, 24 horas por dia.",
     acento: "#c2410c",
     entrada: "#0e1114",
-    fonte: "var(--font-archivo)",
-    peso: "600",
-    italico: false,
   },
   {
     id: "funeraria",
-    foto: "/home/funeraria.webp",
-    fotoAlt: "Interior da capela do Memorial Costa.",
     href: "/funeraria",
     nome: "Funerária Costa",
-    curto: "Funerária",
     momento: "Despedida",
     frase: "Serviços funerários completos, com atendimento 24 horas.",
-    acento: "#c4a978",
-    entrada: "#0c0c0b",
-    fonte: "var(--font-fraunces)",
-    peso: "300",
-    italico: false,
+    acento: "#c9a65a",
+    entrada: "#f4f4f3",
+  },
+  {
+    id: "memorias-4-patas",
+    href: "/memorias-4-patas",
+    nome: "Memórias de 4 Patas",
+    momento: "Pet",
+    frase: "O serviço de cremação pet da Funerária Costa.",
+    acento: "#e0a46f",
+    entrada: "#f4ede3",
+    menor: true,
   },
   {
     id: "memorial",
-    foto: "/home/memorial.webp",
-    fotoAlt: "Jardim do Memorial da Paz.",
     href: "/memorial",
     nome: "Memorial da Paz",
-    curto: "Memorial",
     momento: "Memória",
     frase:
       "Cemitério Ecumênico Luterano — um ambiente sereno para homenagens e despedidas.",
-    // Dourado e verde amostrados do logotipo oficial do Memorial da Paz. O
-    // verde-sálvia que estava aqui não existia em lugar nenhum da marca.
     acento: "#b89860",
     entrada: "#15251b",
-    fonte: "var(--font-fraunces)",
-    peso: "300",
-    italico: true,
   },
 ];
 
@@ -142,7 +125,7 @@ export const TERRITORIOS = [
     fotoAlt: "Interior da capela do Memorial Costa.",
     veu: "rgba(10,11,10,0.80)",
     tinta: "#ebe8e2",
-    unidades: ["funeraria", "memorial"],
+    unidades: ["funeraria", "memorias-4-patas", "memorial"],
   },
 ];
 

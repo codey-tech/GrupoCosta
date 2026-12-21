@@ -1,0 +1,308 @@
+/*
+ * Memórias de 4 Patas — "Pegadas".
+ * Papel creme, cacau e caramelo: mais quente que a Funerária e o Memorial,
+ * porque aqui a despedida é de um bicho da casa.
+ */
+
+.raiz {
+  --creme: #f4ede3;
+  --creme-2: #ebe1d3;
+  --cacau: #3a2a21;
+  --cacau-2: #6b5546;
+  --caramelo: #b8713f;
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-geist-sans), system-ui, sans-serif;
+  --margem: clamp(20px, 6vw, 96px);
+  position: relative;
+  background: var(--creme);
+  color: var(--cacau);
+  font-family: var(--sans);
+  overflow-x: clip;
+}
+
+.oculto {
+  position: absolute;
+}
+
+.trilha {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.pegada {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  color: var(--caramelo);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.pegada svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.topo,
+.hero,
+.secao,
+.irma,
+.rodape {
+  position: relative;
+  z-index: 1;
+}
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px var(--margem);
+  font-size: 13px;
+  background: linear-gradient(180deg, var(--creme) 40%, rgba(244, 237, 227, 0));
+}
+.topoZap {
+  border: 1px solid rgba(58, 42, 33, 0.3);
+  border-radius: 999px;
+  padding: 9px 16px;
+}
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px var(--margem) 80px;
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--caramelo);
+}
+.marca svg {
+  fill: currentColor;
+}
+.frase {
+  margin: 36px 0 30px;
+  font-family: var(--serif);
+  font-weight: 350;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-size: clamp(38px, 6.6vw, 104px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.frase em {
+  font-style: italic;
+  color: var(--caramelo);
+}
+.descritivo {
+  font-size: 16px;
+  color: var(--cacau-2);
+}
+
+.secao {
+  padding: clamp(80px, 16vh, 180px) var(--margem);
+}
+.texto {
+  max-width: 26ch;
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 96, "SOFT" 100;
+  font-size: clamp(26px, 3.4vw, 50px);
+  line-height: 1.2;
+}
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 820px;
+  margin: 72px auto 0;
+}
+.foto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.foto img {
+  object-fit: cover;
+}
+
+/* ---------- Medalha ---------- */
+
+.medalhaBloco {
+  display: grid;
+  gap: 56px;
+  justify-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+}
+@media (min-width: 900px) {
+  .medalhaBloco {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 88px;
+  }
+}
+.medalha {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  /* Balança de leve, como pendurada na coleira. */
+  animation: balanca 5s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+@keyframes balanca {
+  0%,
+  100% {
+    rotate: -3deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+.argola {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 5px solid #c9ad84;
+  margin-bottom: -10px;
+  position: relative;
+  z-index: 1;
+}
+.disco {
+  position: relative;
+  width: clamp(220px, 26vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #f6e7c8 0%,
+    #dcbf8e 38%,
+    #b8935c 72%,
+    #9c7743 100%
+  );
+  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.25),
+    inset 0 -10px 24px rgba(80, 50, 20, 0.35),
+    0 24px 50px rgba(58, 42, 33, 0.25);
+}
+.gravado {
+  max-width: 80%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  /* Letra gravada: escura por cima, luz por baixo. */
+  color: #6e5230;
+  text-shadow: 0 1px 0 rgba(255, 240, 210, 0.7), 0 -1px 0 rgba(60, 35, 10, 0.35);
+}
+.gravado[data-vazio] {
+  opacity: 0.35;
+}
+.discoPata {
+  position: absolute;
+  bottom: 18%;
+  color: #6e5230;
+  opacity: 0.5;
+}
+.discoPata svg {
+  fill: currentColor;
+}
+
+.medalhaForm {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  max-width: 460px;
+}
+.campo {
+  display: grid;
+  gap: 12px;
+}
+.campo span {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.1;
+}
+.campo input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(58, 42, 33, 0.3);
+  padding: 10px 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+  color: var(--cacau);
+  outline: none;
+  border-radius: 0;
+}
+.campo input:focus {
+  border-color: var(--caramelo);
+}
+.campo input::placeholder {
+  color: rgba(58, 42, 33, 0.35);
+}
+.botao {
+  justify-self: start;
+  background: var(--cacau);
+  color: var(--creme);
+  border-radius: 999px;
+  padding: 15px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.botao:hover {
+  background: var(--caramelo);
+}
+.nota {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cacau-2);
+}
+
+.irma {
+  padding: clamp(56px, 10vh, 100px) var(--margem);
+  border-top: 1px solid rgba(58, 42, 33, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--cacau-2);
+}
+.irmaLink {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(26px, 3vw, 42px);
+  color: var(--cacau);
+}
+.rodape {
+  padding: 32px var(--margem) 40px;
+  border-top: 1px solid rgba(58, 42, 33, 0.12);
+  color: var(--cacau-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medalha {
+    animation: none;
+  }
+}
