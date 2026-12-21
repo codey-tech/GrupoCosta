@@ -88,6 +88,12 @@ export const PAGE_METADATA = {
       "Remoções e transporte de pacientes 24h em Taquari e região. Frota equipada, equipe qualificada. Emergência: 0800 000 4356.",
     path: "/ambulancias",
   }),
+  memorias4Patas: buildPageMetadata({
+    title: "Memórias de 4 Patas | Cremação pet da Funerária Costa — Taquari/RS",
+    description:
+      "Serviço de cremação pet da Funerária Costa. Todo o amor e cuidado que o seu pet merece, para que as lembranças do seu companheiro sejam eternizadas.",
+    path: "/memorias-4-patas",
+  }),
   memorial: buildPageMetadata({
     title: "Memorial | Grupo Costa — Taquari/RS",
     description:

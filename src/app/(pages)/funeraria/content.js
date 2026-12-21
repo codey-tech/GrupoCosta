@@ -1,8 +1,16 @@
 // Conteúdo da Funerária Costa.
 //
-// FONTES: catálogo oficial "Memórias e Homenagens" (Grupo Costa, jan/2025) e
-// o material de divulgação do Memórias de 4 Patas. Nada aqui deve ser
-// inventado — se não está em um dos dois, não entra na página.
+// FONTES: catálogo oficial "Memórias e Homenagens" (Grupo Costa, jan/2025),
+// o material de divulgação do Memórias de 4 Patas e o Instagram oficial
+// @funeraria.costa (frases de marca, dez/2026 — ver IDENTIDADE abaixo).
+// Nada aqui deve ser inventado — se não está numa dessas fontes, não entra.
+//
+// A filial de Nova Santa Rita foi confirmada pelo cliente (21/dez/2026). O
+// endereço vem da página que a bio do Instagram linka
+// (vivernovasantarita.com.br/p/funeraria).
+//
+// O Instagram também traz o número (51) 99721-1151 (coroas e arranjos). Ele
+// NÃO entra sem confirmação: diverge do WhatsApp 98121-1131 usado no site.
 import {
   whatsappLink,
   WHATSAPP_MESSAGES,
@@ -25,16 +33,45 @@ export const CONTATO = {
 };
 
 /**
- * Capítulos. A ordem define o sumário do hero, o trilho fixo do rodapé e os
- * rótulos verticais de margem. `id` precisa bater com o id da <section>.
+ * Frases do catálogo, inteiras. A primeira é a assinatura da marca; as
+ * outras duas são a apresentação da empresa. "Há 30 anos" é como o catálogo
+ * diz: NUNCA converta em ano de fundação ("desde 1995" já foi inventado aqui).
  */
-export const CAPITULOS = [
-  { id: "funeraria", n: "01", nome: "A Funerária" },
-  { id: "cuidado", n: "02", nome: "Cuidado" },
-  { id: "coroas", n: "03", nome: "Coroas" },
-  { id: "estrutura", n: "04", nome: "Estrutura" },
-  { id: "memoriais", n: "05", nome: "Memoriais" },
-  { id: "legado", n: "06", nome: "Legado" },
+export const FRASE_MARCA = "Estamos ao seu lado em todos os momentos.";
+
+// Texto do catálogo; só a lista de filiais foi atualizada (Nova Santa Rita,
+// confirmada pelo cliente em 21/dez/2026).
+export const APRESENTACAO = [
+  "A Funerária Costa está há 30 anos no mercado, oferecendo serviços funerários com excelência, respeito e dedicação.",
+  "Com matriz em Taquari e filiais em Tabaí e Nova Santa Rita, nossa missão é proporcionar apoio e cuidado em momentos difíceis, garantindo homenagens dignas e personalizadas para os entes queridos.",
+];
+
+/**
+ * Frases de marca tiradas, palavra por palavra, dos posts e da bio do
+ * Instagram @funeraria.costa. São a voz da própria empresa: não reescreva.
+ *
+ * - `titulo`/`contra`: post "Cada história é única." (título pesado em
+ *   caixa-alta + contralinha leve em itálico, como no post).
+ * - `bio`: a primeira linha da bio do perfil.
+ * - `coroas`: fecho do post da floricultura, em itálico dourado no original.
+ */
+export const IDENTIDADE = {
+  titulo: ["Cada", "história", "é única"],
+  contra: ["E cada homenagem", "também merece ser."],
+  bio: "Cuidando de sua família nos momentos mais difíceis.",
+  coroas: "Sua demonstração de carinho faz diferença para quem fica.",
+};
+
+export const ATENDIMENTO_24H =
+  "Atendimento humanizado disponível 24 horas por dia, todos os dias da semana.";
+
+/** Navegação do topo. `id` precisa bater com o id da <section>. */
+export const SECOES = [
+  { id: "funeraria", nome: "A Funerária" },
+  { id: "servicos", nome: "Serviços" },
+  { id: "estrutura", nome: "Estrutura" },
+  { id: "coroas", nome: "Coroas" },
+  { id: "contato", nome: "Contato" },
 ];
 
 export const UNIDADES = [
@@ -54,10 +91,18 @@ export const UNIDADES = [
     mapsHref:
       "https://www.google.com/maps/search/?api=1&query=Rua+Vinte+e+Oito+de+Dezembro,+333,+Tabaí+RS",
   },
+  {
+    cidade: "Nova Santa Rita",
+    tipo: "Filial",
+    endereco: "Rua Dr. Lourenço Zaccaro, 1091",
+    referencia: null,
+    mapsHref:
+      "https://www.google.com/maps/search/?api=1&query=Rua+Dr.+Lourenço+Zaccaro,+1091,+Nova+Santa+Rita+RS",
+  },
 ];
 
 /**
- * Capítulo 02 — o que a funerária faz.
+ * Serviços — o que a funerária faz.
  *
  * Substitui o antigo capítulo de urnas: a família que chega aqui precisa saber
  * o que está coberto, não escolher modelo de urna. Cada item vem da linha de
@@ -67,6 +112,9 @@ export const CUIDADOS = [
   {
     titulo: "Translado",
     nota: "Frota própria",
+    foto: "/funeraria/frota.webp",
+    alt: "Dois veículos brancos da frota de translado da Funerária Costa.",
+    contain: true,
     texto:
       "Veículos adequados às necessidades de cada situação, garantindo dignidade e respeito em todos os momentos.",
   },
@@ -79,8 +127,24 @@ export const CUIDADOS = [
   {
     titulo: "Organização de velórios",
     nota: "Memorial Costa",
+    foto: "/funeraria/memorial-costa.webp",
+    alt: "Interior da capela do Memorial Costa, com poltronas e cruz iluminada.",
     texto:
       "Condução do velório em capela preparada para receber quem vem se despedir.",
+  },
+  {
+    titulo: "Sepultamento",
+    nota: "Condução completa",
+    texto:
+      "Condução do sepultamento, do preparo à despedida, com o acompanhamento da equipe em cada etapa.",
+  },
+  {
+    titulo: "Cremação",
+    nota: "Urnas cinerárias",
+    foto: "/funeraria/urnas-cremacao.webp",
+    alt: "Urnas cinerárias de madeira em uma prateleira.",
+    texto:
+      "Cremação com acompanhamento da família e urna cinerária para guardar as cinzas de quem se foi.",
   },
   {
     titulo: "Documentação",
@@ -91,18 +155,28 @@ export const CUIDADOS = [
   {
     titulo: "Serviço de copa",
     nota: "Durante o velório",
+    foto: "/funeraria/copa.webp",
+    alt: "Bancada da copa com pães e café servidos.",
     texto:
       "Copa disponível ao longo de toda a cerimônia, para a família e para quem vem prestar homenagem.",
   },
   {
     titulo: "Coroas e ornamentações",
     nota: "Flores naturais",
+    foto: "/funeraria/flores.webp",
+    alt: "Rosas brancas e vermelhas de uma ornamentação.",
     texto:
       "Coroas, corbélias e ornamentação montadas com flores naturais e fita personalizada de homenagem.",
   },
 ];
 
-/** Capítulo 03 — as coroas do catálogo, com as fotos extraídas dele. */
+/**
+ * As coroas do catálogo, com as fotos extraídas dele.
+ *
+ * O catálogo fala em "fita personalizada de homenagem": o compositor da
+ * página monta o texto da fita e manda o pedido pelo WhatsApp. Sem preço e
+ * sem prazo de entrega — nenhum dos dois está em fonte alguma.
+ */
 export const COROAS = [
   {
     nome: "Crisântemos e Gérberas",
@@ -118,8 +192,24 @@ export const COROAS = [
   { nome: "Corbélias", src: "/funeraria/coroa-corbelias.webp" },
 ];
 
+/** Limite de caracteres da frase da fita, para caber numa faixa legível. */
+export const FITA_MAX = 48;
+
+/** Mensagem do pedido de coroa, montada só com o que a pessoa escreveu. */
+export function mensagemCoroa({ coroa, homenageado, frase, remetente }) {
+  const linhas = [
+    "Olá! Vim pelo site da Funerária Costa e gostaria de encomendar uma coroa de flores.",
+    "",
+    `Coroa: ${coroa}`,
+  ];
+  if (homenageado) linhas.push(`Em homenagem a: ${homenageado}`);
+  if (frase) linhas.push(`Frase da fita: ${frase}`);
+  if (remetente) linhas.push(`De: ${remetente}`);
+  return linhas.join("\n");
+}
+
 /**
- * Capítulo 04 — a estrutura própria da Funerária Costa.
+ * A estrutura própria da Funerária Costa.
  * O Memorial da Paz NÃO entra aqui: é do Grupo Costa e tem página própria.
  */
 export const ESTRUTURAS = [
@@ -134,6 +224,18 @@ export const ESTRUTURAS = [
   },
   {
     n: "02",
+    titulo: "Memorial Faxinal dos Pacheco",
+    tipo: "Capela",
+    // SEM TEXTO DESCRITIVO ATÉ O CLIENTE CONFIRMAR. Não escreva aqui o que a
+    // capela "oferece" — nada sobre ela foi confirmado além do nome e do
+    // distrito. Falta a foto: `src: null` faz o componente cair no placeholder.
+    texto: null,
+    src: null,
+    alt: "Memorial Faxinal dos Pacheco.",
+    pendente: "Foto e descrição a confirmar com o cliente",
+  },
+  {
+    n: "03",
     titulo: "Veículos para translado",
     tipo: "Frota",
     texto:
@@ -145,7 +247,7 @@ export const ESTRUTURAS = [
 ];
 
 /**
- * Capítulo 05 — as frentes que têm página própria.
+ * As frentes que têm página própria.
  *
  * São coisas distintas: um cemitério e um serviço de cremação pet. Não as
  * numere nem as apresente como um par de opções equivalentes — cada uma é uma

@@ -1,0 +1,1174 @@
+/*
+ * Centro Clínico Costa — "A recepção".
+ *
+ * Identidade: papel #FDF9EE, tinta #1C1C15, cinzas quentes, Geist leve com a
+ * segunda linha pesada e itálica. A luz quente (#f2c58a) é a das sancas da
+ * clínica — aparece só como fio aceso e brilho, nunca como cor de bloco.
+ *
+ * CSS Module: só carrega nesta rota. Não misture utilitário do Tailwind no
+ * mesmo elemento para a mesma propriedade (o módulo está fora de camada e
+ * ganha).
+ */
+
+.raiz {
+  --papel: #fdf9ee;
+  --papel-2: #f6f1e6;
+  --papel-3: #efe9dc;
+  --linha: #e4ded1;
+  --tinta: #1c1c15;
+  --tinta-2: #34332b;
+  --cinza: #5f5d55;
+  --cinza-2: #8a877d;
+  --luz: #f2c58a;
+  --verde: #25d366;
+  --margem: clamp(20px, 4.4vw, 72px);
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: clip; /* clip, nunca hidden: hidden mata os sticky */
+}
+
+/* ---------- Comuns ---------- */
+
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: 22px;
+}
+.rotulo::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--tinta);
+}
+
+.titulo {
+  font-size: clamp(36px, 5.4vw, 88px);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  margin-bottom: clamp(44px, 8vh, 96px);
+}
+.titulo em {
+  font-weight: 800;
+  font-style: italic;
+  color: var(--tinta-2);
+}
+.mascaraLinha {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mascaraLinha > * {
+  display: inline-block;
+}
+
+.secao {
+  position: relative;
+  padding: clamp(96px, 16vh, 180px) var(--margem);
+}
+
+/* O fio de luz das sancas: aceso, com brilho quente, desenhado pela rolagem. */
+.led {
+  position: absolute;
+  top: 0;
+  left: var(--margem);
+  right: var(--margem);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--luz) 12%, #fff3df 50%, var(--luz) 88%, transparent);
+  box-shadow: 0 0 18px 2px rgba(242, 197, 138, 0.55);
+  transform-origin: 50% 50%;
+}
+
+.botaoEscuro,
+.botaoLinha {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 16px 26px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.35s var(--curva), color 0.35s, transform 0.35s var(--curva), box-shadow 0.35s;
+}
+.botaoEscuro {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.botaoEscuro:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgba(28, 28, 21, 0.6);
+}
+.botaoLinha {
+  border: 1px solid var(--tinta);
+}
+.botaoLinha:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* ---------- Topo ---------- */
+
+.topo {
+  position: fixed;
+  z-index: 50;
+  top: 12px;
+  left: var(--margem);
+  right: var(--margem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 999px;
+  background: rgba(253, 249, 238, 0.78);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid rgba(228, 222, 209, 0.8);
+  transition: translate 0.55s var(--curva), opacity 0.4s;
+}
+.topo[data-escondido] {
+  translate: 0 -140%;
+  opacity: 0;
+}
+.logo {
+  display: block;
+  width: 104px;
+  height: auto;
+  /* O SVG vem branco: escurece para a tinta. */
+  filter: brightness(0) saturate(100%) invert(8%) sepia(5%) saturate(1088%)
+    hue-rotate(20deg) brightness(96%) contrast(91%);
+}
+.topoNav {
+  display: none;
+  gap: 36px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+.topoNav a {
+  transition: color 0.3s;
+}
+.topoNav a:hover {
+  color: var(--tinta);
+}
+.topoBotao {
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .topoNav {
+    display: flex;
+  }
+}
+
+/* ---------- Hero: a parede ---------- */
+
+.heroPalco {
+  position: relative;
+  height: 290vh;
+}
+.heroGrude {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.janela {
+  position: absolute;
+  inset: 0;
+  /* Estado inicial também no CSS: sem JS (ou antes dele) já é o painel. */
+  clip-path: inset(50% 3% 4% 3% round 28px);
+  overflow: hidden;
+}
+@media (max-width: 767px) {
+  .janela {
+    clip-path: inset(60% 4% 3% 4% round 20px);
+  }
+}
+.heroFoto {
+  position: absolute;
+  inset: 0;
+}
+.heroFoto img {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.parede {
+  position: absolute;
+  inset: 0;
+}
+.parede svg,
+.parede canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.parede canvas {
+  opacity: 0;
+}
+.parede[data-pronto] canvas {
+  opacity: 1;
+}
+.parede[data-pronto] svg {
+  display: none;
+}
+
+.heroTexto {
+  position: absolute;
+  inset: 0 0 50% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 var(--margem) clamp(22px, 4vh, 40px);
+}
+@media (max-width: 767px) {
+  .heroTexto {
+    bottom: 40%;
+  }
+}
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: clamp(16px, 2.6vh, 28px);
+}
+.selo::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--luz);
+  box-shadow: 0 0 12px 2px rgba(242, 197, 138, 0.8);
+}
+.heroTitulo {
+  font-size: clamp(42px, 7.6vw, 136px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+.linha {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.07em;
+  margin-bottom: -0.04em;
+}
+.leve,
+.forte {
+  display: inline-block;
+  /* Sobe por CSS, não por GSAP: começa no primeiro paint, sem esperar a
+     hidratação — o título é o maior elemento da tela (LCP). */
+  animation: sobe 1.15s var(--curva) both;
+}
+.leve {
+  font-weight: 300;
+}
+.forte {
+  font-weight: 900;
+  font-style: italic;
+  color: var(--tinta-2);
+  padding-right: 0.06em;
+  animation-delay: 0.08s;
+}
+@keyframes sobe {
+  from {
+    translate: 0 108%;
+  }
+}
+.heroRodape {
+  margin-top: clamp(18px, 3vh, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  animation: aparece 1s var(--curva) 0.35s both;
+}
+.heroRodape p {
+  max-width: 44ch;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.55;
+  color: var(--cinza);
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@media (max-width: 767px) {
+  .heroRodape .botaoEscuro {
+    display: none; /* o topo já tem "Agendar"; aqui falta altura */
+  }
+}
+
+/* ---------- Manifesto ---------- */
+
+.manifestoSecao {
+  position: relative;
+  padding: clamp(110px, 20vh, 220px) var(--margem);
+}
+.manifesto {
+  max-width: 21ch;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(30px, 4.6vw, 74px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Sobre: as lamelas ---------- */
+
+.sobre {
+  position: relative;
+  height: 320vh;
+}
+.sobrePalco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.sobreFoto {
+  position: absolute;
+  inset: 0;
+}
+.sobreFoto img {
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.lamelas {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+}
+.lamela {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.lamelaSvg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+/* Sombra própria da lamela: escurece conforme vira de lado. */
+.lamelaSombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(28, 28, 21, 0.55), rgba(28, 28, 21, 0.15));
+  opacity: 0;
+}
+.nomeLeve,
+.nomeForte {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  letter-spacing: -0.045em;
+}
+.nomeLeve {
+  font-size: clamp(30px, 4.4vw, 76px);
+  font-weight: 300;
+}
+.nomeForte {
+  /* "Centro Clínico" tem 14 letras: acima de ~10,8vw encosta nas bordas. */
+  font-size: clamp(56px, 10.4vw, 190px);
+  font-weight: 900;
+  font-style: italic;
+}
+.soEstreito {
+  display: none;
+}
+@media (max-width: 767px) {
+  .soLargo {
+    display: none;
+  }
+  .soEstreito {
+    display: inline;
+  }
+  .nomeForte {
+    font-size: 21vw;
+  }
+  .nomeLeve {
+    font-size: 9vw;
+  }
+}
+.historia {
+  position: absolute;
+  right: var(--margem);
+  bottom: clamp(20px, 6vh, 64px);
+  left: var(--margem);
+  max-width: 600px;
+  margin-left: auto;
+  padding: clamp(26px, 3vw, 44px);
+  border-radius: 28px;
+  background: rgba(253, 249, 238, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 40px 80px -40px rgba(28, 28, 21, 0.45);
+  opacity: 0;
+}
+.historia h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: 18px;
+}
+.historia p {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.66;
+  color: var(--tinta-2);
+}
+.historia p + p {
+  margin-top: 12px;
+}
+.historia .integracao {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--linha);
+  font-weight: 700;
+}
+.integracao span {
+  font-weight: 400;
+  color: var(--cinza-2);
+  margin-right: 6px;
+}
+
+/* ---------- Estrutura ---------- */
+
+.estrutura {
+  position: relative;
+}
+.galeria {
+  position: relative;
+  padding: clamp(96px, 14vh, 160px) 0 clamp(40px, 6vh, 64px);
+}
+.trilho {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 0 var(--margem);
+}
+.galeriaIntro .titulo {
+  margin-bottom: 40px;
+}
+@media (min-width: 1024px) {
+  /* A coluna da intro tem ~31vw: "atendimento" não cabe no tamanho padrão. */
+  .galeriaIntro .titulo {
+    font-size: clamp(36px, 3.7vw, 62px);
+  }
+}
+.numeros {
+  display: grid;
+  gap: 22px;
+  max-width: 420px;
+}
+.numeros > div {
+  border-top: 1px solid var(--linha);
+  padding-top: 16px;
+}
+.numeros dt {
+  font-size: 20px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.numeros strong {
+  font-size: 44px;
+  font-weight: 200;
+  font-style: normal;
+  letter-spacing: -0.05em;
+  margin-right: 6px;
+}
+.numeros dd {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--cinza);
+}
+.ambiente {
+  margin: 0;
+}
+.ambienteFoto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.ambienteFoto img {
+  object-fit: cover;
+}
+.ambiente figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ambiente figcaption span {
+  font-weight: 400;
+  color: var(--cinza-2);
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.progresso {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .galeria {
+    height: 100svh;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .trilho {
+    flex-direction: row;
+    align-items: center;
+    gap: 3vw;
+    width: max-content;
+    padding: 0 8vw 0 var(--margem);
+  }
+  .galeriaIntro {
+    width: 34vw;
+    flex-shrink: 0;
+    padding-right: 3vw;
+  }
+  .ambiente {
+    width: 30vw;
+    flex-shrink: 0;
+  }
+  .ambiente:nth-of-type(2) {
+    margin-top: 12vh;
+  }
+  .ambiente:nth-of-type(3) {
+    margin-top: -10vh;
+  }
+  /* A foto anda dentro da moldura enquanto a galeria corre (paralaxe). */
+  .ambienteFoto img {
+    scale: 1.2;
+  }
+  .ambienteFoto {
+    aspect-ratio: 4 / 5;
+    max-height: 64vh;
+  }
+  .progresso {
+    display: block;
+    position: absolute;
+    left: var(--margem);
+    right: var(--margem);
+    bottom: 6vh;
+    height: 1px;
+    background: var(--linha);
+  }
+  .progresso span {
+    display: block;
+    height: 100%;
+    background: var(--tinta);
+    transform-origin: 0 50%;
+  }
+}
+
+.exames {
+  padding: clamp(64px, 10vh, 120px) var(--margem) clamp(96px, 14vh, 160px);
+}
+.exames ol {
+  list-style: none;
+  border-top: 1px solid var(--linha);
+}
+.exames li {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--linha);
+  font-size: clamp(24px, 3vw, 46px);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  transition: padding 0.5s var(--curva);
+}
+.exames li span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--cinza-2);
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .exames li:hover {
+    padding-left: 14px;
+  }
+}
+@media (min-width: 1024px) {
+  .exames ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4vw;
+  }
+}
+
+/* ---------- Corpo clínico ---------- */
+
+.corpo {
+  display: grid;
+  gap: 40px;
+}
+.corpoLista {
+  list-style: none;
+  border-top: 1px solid var(--linha);
+}
+.corpoLinha {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  grid-template-areas:
+    "n esp acao"
+    "n nome acao";
+  column-gap: 16px;
+  align-items: center;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--linha);
+  transition: padding 0.5s var(--curva), color 0.3s;
+}
+.corpoN {
+  grid-area: n;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cinza-2);
+  font-variant-numeric: tabular-nums;
+}
+.corpoEsp {
+  grid-area: esp;
+  font-size: clamp(24px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  transition: font-weight 0.3s;
+}
+.corpoNome {
+  grid-area: nome;
+  font-size: 14px;
+  color: var(--cinza);
+  margin-top: 4px;
+}
+.corpoAgendar {
+  grid-area: acao;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 10px 14px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.corpoFotoCel {
+  display: none;
+}
+.corpoLinha[data-ativo] .corpoEsp {
+  font-weight: 700;
+  font-style: italic;
+}
+.corpoLinha[data-ativo] .corpoAgendar,
+.corpoLinha[data-escolhido] .corpoAgendar {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+}
+@media (hover: hover) {
+  .corpoLinha:hover {
+    padding-left: 14px;
+  }
+}
+
+.retrato {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .corpo {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 6vw;
+    align-items: start;
+  }
+  .retrato {
+    display: block;
+    position: sticky;
+    top: 14vh;
+  }
+  .retratoQuadro {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    max-height: 66vh;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--papel-3);
+  }
+  .retratoFoto {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.8s var(--curva);
+  }
+  .retratoFoto img {
+    object-fit: cover;
+    scale: 1.12;
+    transition: scale 1.2s var(--curva);
+  }
+  .retratoFoto[data-ativo] {
+    clip-path: inset(0 0 0 0);
+    z-index: 1;
+  }
+  .retratoFoto[data-ativo] img {
+    scale: 1;
+  }
+  .retratoLegenda {
+    margin-top: 16px;
+    display: grid;
+    gap: 2px;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .retratoLegenda span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cinza-2);
+  }
+}
+/* Celular: cartões com foto em rolagem lateral. */
+@media (max-width: 1023px) {
+  .corpoLista {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    border: 0;
+    margin: 0 calc(var(--margem) * -1);
+    padding: 0 var(--margem) 8px;
+    scrollbar-width: none;
+  }
+  .corpoLista::-webkit-scrollbar {
+    display: none;
+  }
+  .corpoLista li {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+  .corpoLinha {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "foto"
+      "esp"
+      "nome"
+      "acao";
+    padding: 0;
+    border: 0;
+    gap: 0;
+  }
+  .corpoN {
+    display: none;
+  }
+  .corpoFotoCel {
+    grid-area: foto;
+    display: block;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    background: var(--papel-3);
+  }
+  .corpoFotoCel img {
+    object-fit: cover;
+  }
+  .corpoEsp {
+    font-size: 22px;
+  }
+  .corpoLinha[data-ativo] .corpoEsp {
+    font-weight: 300;
+    font-style: normal;
+  }
+  .corpoLinha[data-ativo] .corpoAgendar {
+    background: transparent;
+    color: var(--tinta);
+    border-color: var(--linha);
+  }
+  .corpoLinha[data-escolhido] .corpoAgendar {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+  .corpoAgendar {
+    justify-self: start;
+    margin-top: 12px;
+  }
+}
+
+/* ---------- Pedido ---------- */
+
+.pedidoSecao {
+  background: var(--papel-2);
+}
+.pedido {
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 1024px) {
+  .pedido {
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+    gap: 6vw;
+    align-items: start;
+  }
+  .previa {
+    position: sticky;
+    top: 110px;
+  }
+}
+.pedidoForm {
+  display: grid;
+  gap: 36px;
+}
+.alternador {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: fit-content;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--papel-3);
+  border: 1px solid var(--linha);
+}
+.alternador::before {
+  /* A pílula escura desliza entre as duas opções. */
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--tinta);
+  transition: translate 0.5s var(--curva);
+}
+.alternador[data-tipo="exame"]::before {
+  translate: 100% 0;
+}
+.alternadorBotao {
+  position: relative;
+  border-radius: 999px;
+  padding: 11px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cinza);
+  transition: color 0.4s;
+}
+.alternadorBotao[aria-selected="true"] {
+  color: var(--papel);
+}
+.grupo {
+  display: grid;
+  gap: 14px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.grupoTitulo {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.grupoTitulo i {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cinza-2);
+  font-variant-numeric: tabular-nums;
+}
+label.grupo .grupoTitulo {
+  margin-bottom: 0;
+}
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ficha {
+  cursor: pointer;
+}
+.ficha input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ficha span {
+  display: grid;
+  gap: 2px;
+  border: 1px solid #d3cec2;
+  background: var(--papel);
+  border-radius: 16px;
+  padding: 11px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.3s var(--curva), color 0.3s, border-color 0.3s, transform 0.3s var(--curva);
+}
+.ficha:hover span {
+  border-color: var(--tinta);
+}
+.ficha:active span {
+  transform: scale(0.97);
+}
+.ficha small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--cinza-2);
+  transition: color 0.3s;
+}
+.ficha input:checked + span {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+}
+.ficha input:checked + span small {
+  color: #cdc8bc;
+}
+.ficha input:focus-visible + span {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+.entrada {
+  background: var(--papel);
+  border: 1px solid #d3cec2;
+  border-radius: 16px;
+  padding: 15px 16px;
+  font-size: 16px;
+  color: var(--tinta);
+  outline: none;
+  max-width: 440px;
+  transition: border-color 0.3s;
+}
+.entrada:focus {
+  border-color: var(--tinta);
+}
+
+.previa {
+  border-radius: 32px;
+  overflow: hidden;
+  background: #e8e2d4;
+  border: 1px solid var(--linha);
+  box-shadow: 0 40px 80px -40px rgba(28, 28, 21, 0.4);
+}
+.previaTopo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 14px;
+  font-weight: 600;
+}
+.previaTopo small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.6;
+}
+.previaAvatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 11px;
+  font-weight: 800;
+}
+.previaConversa {
+  padding: 24px 18px;
+  min-height: 240px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  background-image: radial-gradient(rgba(28, 28, 21, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.balao {
+  max-width: 92%;
+  white-space: pre-line;
+  background: #dcf5c6;
+  border-radius: 18px 18px 4px 18px;
+  padding: 12px 14px 22px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1f2a17;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+  position: relative;
+  animation: balao 0.45s var(--curva);
+}
+@keyframes balao {
+  from {
+    opacity: 0.4;
+    translate: 0 6px;
+  }
+}
+.previaEnviar {
+  display: block;
+  width: calc(100% - 36px);
+  margin: 0 18px;
+  text-align: center;
+  background: var(--verde);
+  color: #0b2e16;
+  border-radius: 999px;
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: filter 0.3s, transform 0.3s var(--curva);
+}
+.previaEnviar:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.previaEnviar:disabled {
+  background: #d3cec2;
+  color: var(--cinza);
+  cursor: not-allowed;
+}
+.previaNota {
+  padding: 12px 22px 20px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cinza);
+  text-align: center;
+}
+
+/* ---------- Onde ---------- */
+
+.onde {
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 1024px) {
+  .onde {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+}
+.ondeFotos {
+  position: relative;
+}
+.ondeFachada {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 28px;
+}
+.paralaxe {
+  position: absolute;
+  inset: -9% 0;
+}
+.paralaxe img {
+  object-fit: cover;
+}
+.ondePorta {
+  position: absolute;
+  right: -2vw;
+  bottom: -8%;
+  width: 26%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 6px solid var(--papel);
+  box-shadow: 0 30px 60px -30px rgba(28, 28, 21, 0.5);
+}
+.ondePorta img {
+  object-fit: cover;
+}
+.ondeEndereco {
+  font-size: clamp(32px, 3.8vw, 60px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.ondeCidade {
+  font-size: 16px;
+  color: var(--cinza);
+}
+.ondeAcoes {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rodape {
+  padding: 32px var(--margem) 40px;
+  border-top: 1px solid var(--linha);
+  color: var(--cinza);
+}
+
+/* ---------- Sem movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .leve,
+  .forte,
+  .heroRodape,
+  .balao {
+    animation: none;
+  }
+  .heroPalco,
+  .sobre {
+    height: auto;
+  }
+  .heroGrude,
+  .sobrePalco {
+    position: relative;
+    height: 100svh;
+  }
+  .janela {
+    clip-path: none;
+    top: 50%;
+  }
+  .historia {
+    opacity: 1;
+  }
+  .retratoFoto,
+  .retratoFoto img {
+    transition: none;
+  }
+}

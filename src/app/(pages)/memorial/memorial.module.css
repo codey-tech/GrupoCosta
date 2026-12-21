@@ -1,0 +1,454 @@
+/*
+ * Memorial da Paz — "O arco".
+ *
+ * Paleta amostrada do logotipo: verde de mata, dourado, claro. Fraunces em
+ * caixa-alta bem espaçada (o gesto do descritivo do logotipo). O arco do
+ * monograma é a moldura de tudo: o portão, o nicho, a foto.
+ *
+ * Desempenho: o arco cresce por transform (scale uniforme — o raio cresce
+ * junto); nenhum clip-path é animado.
+ */
+
+.raiz {
+  --verde: #15251b;
+  --verde-2: #1e3326;
+  --ouro: #b89860;
+  --ouro-escuro: #7d6438;
+  --claro: #ece9e2;
+  --claro-2: #e2ded4;
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-geist-sans), system-ui, sans-serif;
+  --margem: clamp(20px, 6vw, 96px);
+  --revela: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* Largura do arco em repouso; a altura é 1,4× isso. */
+  --aw: min(36svh, 70vw);
+  background: var(--claro);
+  color: var(--verde);
+  font-family: var(--sans);
+  overflow-x: clip;
+}
+
+.rotulo {
+  margin: 0 0 22px;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ouro-escuro);
+}
+
+/* ---------- Topo ---------- */
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--margem);
+  color: var(--claro);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.5s,
+    border-color 0.5s;
+}
+.topo[data-solido] {
+  background: rgba(21, 37, 27, 0.94);
+  border-color: rgba(184, 152, 96, 0.18);
+}
+.topoMarca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.topoMono {
+  width: 22px;
+  height: auto;
+  color: var(--ouro);
+}
+.topoLigar {
+  padding: 9px 16px;
+  border: 1px solid rgba(184, 152, 96, 0.55);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--claro);
+  white-space: nowrap;
+  transition: background-color 0.3s, color 0.3s;
+}
+.topoLigar:hover {
+  background: var(--ouro);
+  color: var(--verde);
+}
+@media (max-width: 420px) {
+  .topoMarca span {
+    display: none;
+  }
+}
+
+/* ---------- O arco ---------- */
+
+.quadro {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+  background:
+    radial-gradient(70% 60% at 50% 100%, var(--verde-2) 0%, var(--verde) 70%);
+  color: var(--claro);
+}
+
+.cabeca {
+  position: absolute;
+  inset: clamp(92px, 14svh, 150px) var(--margem) auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 1;
+}
+.mono {
+  width: clamp(44px, 5svh, 64px);
+  height: auto;
+  margin-bottom: clamp(18px, 3svh, 30px);
+  color: var(--ouro);
+  animation: aparece 1.4s 0.1s var(--revela) both;
+}
+.marca {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 4.2vw, 68px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.22em;
+  /* o tracking deixa sobra à direita; compensa para centrar de verdade */
+  margin-right: -0.22em;
+  text-transform: uppercase;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+  animation: aparece 1.4s 0.25s var(--revela) both;
+}
+.descritivo {
+  margin: 16px -0.34em 0 0;
+  font-family: var(--serif);
+  font-size: clamp(10px, 0.9vw, 13px);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ouro);
+  animation: aparece 1.4s 0.4s var(--revela) both;
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.arco {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--aw) / 2);
+  width: var(--aw);
+  height: calc(var(--aw) * 1.4);
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  box-shadow: 0 0 0 1px rgba(184, 152, 96, 0.35);
+  /* Entrada só por opacidade: o transform do arco é do GSAP. Animação de
+     CSS com transform no mesmo elemento ganharia do GSAP. */
+  animation: surgeArco 1.6s 0.35s var(--revela) both;
+}
+@keyframes surgeArco {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Mesma origem do arco (base, centro): com a escala inversa, a foto fica
+   parada na tela, do tamanho dela, enquanto a moldura cresce. */
+.alameda {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 100svh;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+/* A foto (16:9) é posta de modo que o portão aberto (x 44,5%, y 67,2% da
+   foto) caia no centro do arco — em qualquer proporção de tela. A largura
+   mínima garante que ela cubra a tela inteira com o portão deslocado. */
+.alamedaZoom {
+  --fw: max(116vw, 186svh);
+  position: absolute;
+  width: var(--fw);
+  aspect-ratio: 16 / 9;
+  left: calc(50vw - 0.445 * var(--fw));
+  top: calc(70svh - 0.672 * var(--fw) * 9 / 16);
+  transform-origin: 44.5% 67.2%;
+}
+.alamedaZoom img {
+  object-fit: cover;
+}
+.veu {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 37, 27, 0.35) 0%,
+    rgba(21, 37, 27, 0.25) 35%,
+    rgba(21, 37, 27, 0.9) 100%
+  );
+}
+.frase {
+  position: absolute;
+  left: var(--margem);
+  right: var(--margem);
+  bottom: clamp(48px, 11svh, 120px);
+  margin: 0 auto;
+  max-width: 22ch;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 66px);
+  line-height: 1.12;
+  color: var(--claro);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(21, 37, 27, 0.6);
+  opacity: 0;
+}
+
+/* Movimento reduzido: o arco já aberto, a frase à vista. */
+.raiz[data-estatico] .arco {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.raiz[data-estatico] .alameda {
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.raiz[data-estatico] .veu {
+  opacity: 1;
+  background: rgba(21, 37, 27, 0.6);
+}
+.raiz[data-estatico] .frase {
+  opacity: 1;
+}
+.raiz[data-estatico] .cabeca {
+  z-index: 2;
+}
+
+/* ---------- Desde 2018 ---------- */
+
+.administracao {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(40px, 7vw, 120px);
+  align-items: center;
+  padding: clamp(96px, 18vh, 200px) var(--margem) clamp(72px, 12vh, 140px);
+}
+.ano {
+  display: flex;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(110px, 19vw, 330px);
+  font-weight: 200;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+  color: var(--verde);
+}
+.ano > span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.ano [data-digito] {
+  display: block;
+}
+.admFrase {
+  max-width: 30ch;
+  margin: clamp(28px, 5vh, 48px) 0 0;
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.9vw, 30px);
+  font-weight: 300;
+  line-height: 1.35;
+}
+.admFoto {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+}
+.admFotoImg {
+  position: absolute;
+  inset: -8% 0;
+}
+.admFotoImg img {
+  object-fit: cover;
+}
+@media (max-width: 899px) {
+  .administracao {
+    grid-template-columns: 1fr;
+  }
+  .admFoto {
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+}
+
+/* ---------- O lugar: três nichos ---------- */
+
+.lugar {
+  --vao: clamp(8px, 1.2vw, 18px);
+  padding: clamp(48px, 8vh, 96px) var(--margem) clamp(96px, 16vh, 180px);
+  background: linear-gradient(180deg, var(--claro) 0%, var(--claro-2) 100%);
+}
+.lugarCabeca {
+  text-align: center;
+  margin-bottom: clamp(40px, 7vh, 80px);
+}
+.lugarTitulo {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(38px, 5.4vw, 92px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+}
+.nichos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vao);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.nicho {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4.6;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background: var(--claro-2);
+}
+/* A mesma foto atravessa os três nichos: cada um mostra a sua terça parte,
+   deslocada pela largura dos anteriores mais os vãos. */
+.nichoImg {
+  object-fit: cover;
+  width: calc(300% + 2 * var(--vao)) !important;
+  left: calc(var(--i) * -1 * (100% + var(--vao))) !important;
+  max-width: none;
+}
+
+/* ---------- Onde fica ---------- */
+
+.onde {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(96px, 18vh, 200px) var(--margem) 0;
+  background: var(--verde);
+  color: var(--claro);
+  text-align: center;
+}
+.onde .rotulo {
+  color: var(--ouro);
+}
+.ondeMono {
+  width: 46px;
+  height: auto;
+  margin-bottom: 36px;
+  color: var(--ouro);
+}
+.ondeTitulo {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(42px, 6.4vw, 112px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  margin-right: -0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+}
+.ondeEndereco {
+  margin: 24px 0 36px;
+  font-size: 17px;
+  color: rgba(236, 233, 226, 0.75);
+}
+.botaoOuro {
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: var(--ouro);
+  color: var(--verde);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.3s,
+    transform 0.35s var(--revela);
+}
+.botaoOuro:hover {
+  background: #cdb07a;
+  transform: translateY(-2px);
+}
+.canais {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(32px, 7vw, 120px);
+  margin-top: clamp(64px, 11vh, 120px);
+}
+.canal {
+  display: grid;
+  gap: 8px;
+}
+.canal span {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+.canal strong {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 300;
+  transition: color 0.3s;
+}
+.canal:hover strong {
+  color: var(--ouro);
+}
+.rodape {
+  align-self: stretch;
+  margin-top: clamp(96px, 16vh, 180px);
+  padding: 40px 0 48px;
+  border-top: 1px solid rgba(184, 152, 96, 0.2);
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raiz *,
+  .raiz *::before,
+  .raiz *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

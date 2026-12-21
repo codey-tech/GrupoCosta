@@ -9,6 +9,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { FaWhatsapp, FaInstagram, FaFacebookSquare } from "react-icons/fa";
 import LenisProvider from "../../components/LenisProvider";
+import MapaFacade from "@/components/MapaFacade";
 import GrupoCostaFooter from "@/components/GrupoCostaFooter";
 import PulseLine from "./PulseLine";
 import {
@@ -537,13 +538,12 @@ export default function AmbulanciasExperience() {
         </section>
 
         <div data-up className="relative h-[46svh] w-full md:h-[60svh]">
-          <iframe
+          <MapaFacade
             src={BASE_OPERACIONAL.mapaEmbed}
-            title="Mapa da base operacional da Costa Ambulâncias em Taquari/RS"
-            className="absolute inset-0 h-full w-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
+            titulo="Mapa da base operacional da Costa Ambulâncias em Taquari/RS"
+            endereco={`${BASE_OPERACIONAL.endereco} — ${BASE_OPERACIONAL.bairro}`}
+            mapsHref={BASE_OPERACIONAL.mapsHref}
+            tema="escuro"
           />
         </div>
 

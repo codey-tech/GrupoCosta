@@ -1,0 +1,289 @@
+/*
+ * Memorial da Paz — "O portão".
+ * Paleta amostrada do logotipo oficial: verde de mata, dourado, claro.
+ * Fraunces em caixa alta com tracking largo imita o gesto do logotipo.
+ */
+
+.raiz {
+  --mata: #15251b;
+  --mata-2: #1d3224;
+  --ouro: #b89860;
+  --claro: #ece9e2;
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-geist-sans), system-ui, sans-serif;
+  --margem: clamp(20px, 6vw, 96px);
+  background: var(--mata);
+  color: var(--claro);
+  font-family: var(--sans);
+  overflow-x: clip; /* clip, nunca hidden: hidden mata o sticky do portão */
+}
+
+.inscricao {
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+
+.voltar {
+  position: fixed;
+  z-index: 30;
+  top: 18px;
+  left: var(--margem);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* ---------- O portão ---------- */
+
+.portal {
+  position: relative;
+  height: 340vh;
+}
+.palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--mata);
+}
+.foto {
+  position: absolute;
+  inset: 0;
+}
+.foto img {
+  object-fit: cover;
+}
+/* Céu escurecido em verde no topo: é onde o logotipo dourado pousa. */
+.ceu {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 52%;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 37, 27, 0.92) 0%,
+    rgba(21, 37, 27, 0.6) 45%,
+    rgba(21, 37, 27, 0) 100%
+  );
+  pointer-events: none;
+}
+.abertura {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding-top: clamp(64px, 11vh, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.logo {
+  width: clamp(220px, 30vw, 420px);
+  height: auto;
+}
+.local {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--claro);
+  opacity: 0.85;
+}
+.dica {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+.janela {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Até o JS medir o portão, a janela fica fechada. */
+  clip-path: inset(50% 50% 50% 50%);
+  visibility: hidden;
+  display: grid;
+  place-items: center;
+}
+.dentro {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 60%;
+}
+.dentro img {
+  object-fit: cover;
+}
+.dentroVeu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 37, 27, 0.35),
+    rgba(21, 37, 27, 0.78)
+  );
+}
+.frase {
+  position: relative;
+  max-width: 20ch;
+  padding: 0 var(--margem);
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 60;
+  font-size: clamp(30px, 4.6vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  opacity: 0;
+}
+
+/* ---------- Blocos ---------- */
+
+.secao {
+  padding: clamp(96px, 18vh, 200px) var(--margem);
+}
+.ano {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(96px, 22vw, 340px);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: var(--claro);
+  margin: 24px 0 36px -0.04em;
+}
+.texto {
+  max-width: 40ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
+  color: #c9cdc3;
+}
+
+.onde {
+  display: grid;
+  gap: 48px;
+  background: var(--mata-2);
+}
+@media (min-width: 1024px) {
+  .onde {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: 96px;
+    align-items: center;
+  }
+}
+.ondeFoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 520px;
+}
+.ondeFoto img {
+  object-fit: cover;
+}
+.endereco {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px, 5.4vw, 84px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 18px 0 22px;
+}
+.traco {
+  display: block;
+  height: 1px;
+  width: 100%;
+  max-width: 420px;
+  background: var(--ouro);
+  transform-origin: 0 50%;
+  margin-bottom: 22px;
+}
+.botao {
+  display: inline-block;
+  margin-top: 28px;
+  border: 1px solid var(--ouro);
+  color: var(--claro);
+  padding: 14px 24px;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.botao:hover {
+  background: var(--ouro);
+  color: var(--mata);
+}
+.contatos {
+  margin-top: 48px;
+  display: grid;
+  gap: 20px;
+}
+.contatos dt {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9aa597;
+  margin-bottom: 4px;
+}
+.contatos dd a {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+
+.irma {
+  padding: clamp(64px, 12vh, 120px) var(--margem);
+  border-top: 1px solid rgba(236, 233, 226, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.irmaLink {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(26px, 3vw, 44px);
+}
+.rodape {
+  padding: 32px var(--margem) 40px;
+  border-top: 1px solid rgba(236, 233, 226, 0.12);
+  color: #c9cdc3;
+}
+
+/* ---------- Sem movimento ---------- */
+/* O palco deixa de grudar e a janela vira um bloco comum abaixo da foto. */
+@media (prefers-reduced-motion: reduce) {
+  .portal {
+    height: auto;
+  }
+  .palco {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .foto {
+    position: relative;
+    height: 100svh;
+  }
+  .dica {
+    display: none;
+  }
+  .janela {
+    position: relative;
+    clip-path: none;
+    visibility: visible;
+    min-height: 80svh;
+  }
+  .frase {
+    opacity: 1;
+  }
+}

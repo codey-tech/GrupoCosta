@@ -1,0 +1,589 @@
+/*
+ * Home do Grupo Costa — "A soleira", refeita.
+ *
+ * Uma tela, dois territórios, uma costura dourada. Os recortes animam por
+ * transição de clip-path (mesmo número de vértices dos dois lados); todo o
+ * resto é transform e opacity.
+ *
+ * IMPORTANTE: a quebra de 1023px aqui tem que bater com QUEBRA em
+ * HomeExperience.jsx, que troca a fórmula dos recortes. Desencontradas, o
+ * conteúdo vira coluna enquanto o recorte segue diagonal.
+ */
+
+.tela {
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  --ouro: #c9a65a;
+  --papel: #14100c;
+  --sombra: #ebe8e2;
+  --fs: clamp(1.5rem, min(3.3vw, 6.2vh), 3.7rem);
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0a0b0a;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ---------- Territórios ---------- */
+
+.territorio {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0.85s var(--curva);
+}
+.territorioFoto {
+  position: absolute;
+  inset: 0;
+  /* backwards: depois da entrada, a regra normal volta a valer. Com both, a
+     animação congelaria o transform e o zoom do hover não andaria. */
+  animation: assenta 1.8s var(--curva) backwards;
+}
+.territorioFoto img {
+  object-fit: cover;
+  transition: transform 1.4s var(--curva);
+}
+.tela[data-lado="saude"] .territorio[data-t="saude"] img,
+.tela[data-lado="luto"] .territorio[data-t="luto"] img {
+  transform: scale(1.05);
+}
+.veu {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.7s;
+}
+.territorio[data-t="saude"] .veu {
+  background:
+    linear-gradient(90deg, rgba(246, 243, 237, 0.93) 0%, rgba(244, 242, 237, 0.8) 60%, rgba(244, 242, 237, 0.86) 100%);
+}
+.territorio[data-t="luto"] .veu {
+  background:
+    linear-gradient(270deg, rgba(8, 9, 8, 0.9) 0%, rgba(10, 11, 10, 0.76) 60%, rgba(10, 11, 10, 0.84) 100%);
+}
+.tela[data-lado="saude"] .territorio[data-t="saude"] .veu,
+.tela[data-lado="luto"] .territorio[data-t="luto"] .veu {
+  opacity: 0.9;
+}
+/* Só escala: a foto é o LCP, e com opacidade 0 na entrada o browser só a
+   contava como pintada no fim da animação. */
+@keyframes assenta {
+  from {
+    transform: scale(1.07);
+  }
+}
+
+.fio {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(180deg, #d9bb78 0%, var(--ouro) 50%, #9c7c42 100%);
+  transition: clip-path 0.85s var(--curva);
+  animation: aparece 1.4s 0.3s ease-out backwards;
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- O selo na costura ---------- */
+
+.selo {
+  --tam: 92px;
+  position: absolute;
+  z-index: 6;
+  left: calc(var(--c) * 1%);
+  top: 50%;
+  width: var(--tam);
+  height: var(--tam);
+  margin: calc(var(--tam) / -2) 0 0 calc(var(--tam) / -2);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0e0f0e;
+  box-shadow:
+    0 0 0 1px rgba(201, 166, 90, 0.55),
+    0 18px 40px -16px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: left 0.85s var(--curva), top 0.85s var(--curva);
+  animation: seloEntra 1.2s 0.6s var(--curva) backwards;
+}
+@keyframes seloEntra {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.seloAnel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: gira 48s linear infinite;
+}
+.seloAnel text {
+  fill: var(--ouro);
+  font-size: 8.6px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.seloPonto {
+  width: 7px;
+  height: 7px;
+  background: var(--ouro);
+  transform: rotate(45deg);
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabeca {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 3.4vh, 34px) clamp(20px, 3vw, 44px);
+  color: #f4f4f5;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.grupo {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.grupo span:first-child {
+  font-weight: 600;
+}
+.grupo span:last-child {
+  opacity: 0.5;
+}
+.emergencia {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+.pulso {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pulso::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulso 2.2s ease-out infinite;
+}
+@keyframes pulso {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Conteúdo ---------- */
+
+.conteudo {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+}
+.lado {
+  flex: 0 0 calc(var(--base) * 1%);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(24px, 4vw, 64px);
+  transition: flex-basis 0.85s var(--curva);
+}
+.lado[data-t="saude"] {
+  color: var(--papel);
+}
+.lado[data-t="luto"] {
+  justify-content: flex-end;
+  text-align: right;
+  color: var(--sombra);
+}
+/* O lado do qual se afasta ENCOLHE em vez de espremer os nomes: com a coluna
+   a 35% da tela, "Centro Clínico Costa" quebrava. A origem fica na borda
+   externa para o texto nunca avançar sobre a costura. */
+.ladoMiolo {
+  display: flex;
+  flex-direction: column;
+  transform-origin: left center;
+  transition: transform 0.85s var(--curva);
+}
+.lado[data-t="luto"] .ladoMiolo {
+  align-items: flex-end;
+  transform-origin: right center;
+}
+.lado[data-recuado] .ladoMiolo {
+  transform: scale(0.74);
+}
+
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  transition: opacity 0.5s;
+  animation: sobe 1s 0.3s var(--curva) backwards;
+}
+.lado[data-t="luto"] .rotulo {
+  flex-direction: row-reverse;
+}
+.rotulo i {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.5);
+  transform-origin: left;
+  transition: transform 0.6s var(--curva);
+}
+.lado[data-t="luto"] .rotulo i {
+  transform-origin: right;
+}
+.lado[data-foco] .rotulo {
+  opacity: 1;
+}
+.lado[data-foco] .rotulo i {
+  transform: none;
+}
+
+.lista {
+  display: grid;
+  gap: clamp(6px, 1.6vh, 16px);
+  margin: clamp(18px, 3.4vh, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  opacity: 0.8;
+  transition: opacity 0.5s;
+  animation: sobe 1s calc(0.42s + var(--n) * 0.09s) var(--curva) backwards;
+}
+.lado[data-t="luto"] .item {
+  justify-items: end;
+  animation-delay: calc(0.56s + var(--n) * 0.09s);
+}
+.lado[data-foco] .item,
+.item[data-ativa] {
+  opacity: 1;
+}
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.momento {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+/* `w-fit` de propósito: o link é só o nome. Um clique no vazio da linha não
+   navega (já houve versão em que navegava). */
+.link {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  color: inherit;
+  outline: none;
+  transition: color 0.4s;
+}
+.lado[data-t="luto"] .link {
+  flex-direction: row-reverse;
+}
+.item[data-ativa] .link {
+  color: var(--acento);
+}
+.link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 6px;
+}
+.seta {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s var(--curva);
+}
+.lado[data-t="luto"] .seta {
+  transform: translate(6px, 6px) scaleX(-1);
+}
+.item[data-ativa] .seta {
+  opacity: 1;
+  transform: none;
+}
+.lado[data-t="luto"] .item[data-ativa] .seta {
+  transform: scaleX(-1);
+}
+
+/* ---------- Os nomes, cada um na identidade da sua página ---------- */
+
+.nome {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs);
+  line-height: 1.05;
+  white-space: nowrap;
+  transition: transform 0.5s var(--curva);
+}
+.item[data-ativa] .nome {
+  transform: translateX(0.4vw);
+}
+.lado[data-t="luto"] .item[data-ativa] .nome {
+  transform: translateX(-0.4vw);
+}
+.nome i,
+.nome b {
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+.nPlano {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.nPlano i {
+  margin-left: 0.22em;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+.nClinica {
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  white-space: pre;
+}
+.nClinica i {
+  font-weight: 800;
+  font-style: italic;
+}
+.nAmb {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: calc(var(--fs) * 0.84);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 94;
+}
+.nFuneraria {
+  font-size: calc(var(--fs) * 0.84);
+}
+.nFuneraria [data-marca] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26em;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 92;
+}
+.nFuneraria [data-leve] {
+  font-weight: 300;
+}
+.nFuneraria [data-pesado] {
+  font-weight: 800;
+}
+.nFuneraria svg {
+  width: 1.25em;
+  height: auto;
+  opacity: 0.55;
+  transform: translateY(-0.16em);
+}
+.nMemorial {
+  gap: 0.55em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: calc(var(--fs) * 0.7);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+}
+/* O espaçamento deixa sobra depois da última letra; no lado direito, ela
+   desalinharia a margem. */
+.lado[data-t="luto"] .nMemorial {
+  margin-right: -0.2em;
+}
+.mono {
+  width: 1.1em;
+  height: auto;
+  color: #b89860;
+}
+.nPatas {
+  gap: 0.45em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: calc(var(--fs) * 0.5);
+  font-style: italic;
+  font-weight: 400;
+}
+.pata {
+  width: 1em;
+  height: 1em;
+  color: #e0a46f;
+}
+.item[data-menor] {
+  margin-top: calc(var(--fs) * -0.2);
+}
+.item[data-menor] .momento {
+  display: none;
+}
+
+/* ---------- Frases ---------- */
+
+.frases {
+  display: grid;
+  max-width: 34ch;
+  margin-top: clamp(20px, 3.6vh, 32px);
+  font-size: 13px;
+  line-height: 1.6;
+  animation: sobe 1s 0.9s var(--curva) backwards;
+}
+.frases p {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.frases p[data-visivel] {
+  opacity: 0.5;
+}
+.lado[data-foco] .frases p[data-visivel] {
+  opacity: 0.8;
+}
+
+/* ---------- Dica, rodapé legal, saída ---------- */
+
+.dica {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: 42px;
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #f4f4f5;
+  mix-blend-mode: difference;
+  opacity: 0.55;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.tela[data-lado] .dica {
+  opacity: 0;
+}
+.legal {
+  position: absolute;
+  z-index: 30;
+  inset: auto 0 12px;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #f4f4f5;
+  mix-blend-mode: difference;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* A cor da página de destino nasce do ponto do clique. Um elemento só. */
+.saida {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  animation: inunda 0.68s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes inunda {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--x) var(--y));
+  }
+}
+
+/* ---------- Celular e tablet: a costura deita ---------- */
+
+@media (max-width: 1023px) {
+  .tela {
+    --fs: clamp(1.3rem, 6.4vw, 2.4rem);
+  }
+  .conteudo {
+    flex-direction: column;
+  }
+  .lado {
+    padding: 0 22px;
+  }
+  /* A costura vai de 43% (esquerda) a 57% (direita): a Saúde, alinhada à
+     esquerda, fica acima de 43%; o Luto, à direita, abaixo de 57%. */
+  .lado[data-t="saude"] {
+    padding-top: 96px;
+    padding-bottom: 7dvh;
+  }
+  .lado[data-t="luto"] {
+    padding-top: 9dvh;
+    padding-bottom: 30px;
+  }
+  .selo {
+    --tam: 70px;
+    left: 50%;
+    top: calc(var(--c) * 1%);
+  }
+  .seloAnel text {
+    font-size: 8.2px;
+  }
+  .frases {
+    font-size: 12px;
+  }
+  .dica {
+    display: none;
+  }
+  .emergenciaRotulo {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tela *,
+  .tela *::before,
+  .tela *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

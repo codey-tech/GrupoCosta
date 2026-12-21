@@ -5,6 +5,7 @@ const UNIDADES = [
   { href: "/centro-clinico", nome: "Centro Clínico Costa" },
   { href: "/ambulancias", nome: "Costa Ambulâncias" },
   { href: "/funeraria", nome: "Funerária Costa" },
+  { href: "/memorias-4-patas", nome: "Memórias de 4 Patas" },
   { href: "/memorial", nome: "Memorial da Paz" },
 ];
 

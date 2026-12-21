@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Versões anteriores guardadas para consulta (ver _anterior/LEIA.md).
+    "_anterior/**",
   ]),
 ]);
 

@@ -7,6 +7,7 @@ export default function sitemap() {
     "/ambulancias",
     "/funeraria",
     "/memorial",
+    "/memorias-4-patas",
     "/politica-de-privacidade",
   ];
 
