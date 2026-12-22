@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
-import { whatsappLink, WHATSAPP_FUNERARIA } from "@/lib/whatsapp";
+import { whatsappLink, WHATSAPP_COROAS } from "@/lib/whatsapp";
 import { COROAS, FITA_MAX, mensagemCoroa } from "./content";
 import s from "./funeraria.module.css";
 
@@ -12,7 +12,8 @@ import s from "./funeraria.module.css";
  * A pessoa escolhe a coroa do catálogo, escreve a frase da fita e vê a fita
  * atravessando a coroa — branca, letras douradas, na diagonal, como nas fotos
  * do próprio catálogo. O pedido não passa por servidor nenhum: vira uma
- * mensagem pronta no WhatsApp da Funerária, que é quem responde.
+ * mensagem pronta no WhatsApp de Taquari, (51) 99721-1151 — o número das
+ * coroas (confirmado em 22/dez/2026), não o 98121-1131 geral.
  *
  * Nada de preço nem prazo aqui — não existem em fonte alguma.
  */
@@ -33,7 +34,7 @@ export default function Coroas() {
       frase: fraseLimpa,
       remetente: remetenteLimpo,
     }),
-    WHATSAPP_FUNERARIA,
+    WHATSAPP_COROAS,
   );
 
   return (
@@ -139,7 +140,7 @@ export default function Coroas() {
           Enviar pedido pelo WhatsApp
         </button>
         <p className={s.nota}>
-          Abre uma conversa no WhatsApp da Funerária com o pedido já escrito.
+          Abre uma conversa no WhatsApp (51) 99721-1151 com o pedido já escrito.
           Nada é enviado antes de você tocar em enviar lá.
         </p>
       </form>

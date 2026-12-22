@@ -879,7 +879,7 @@
 }
 .estruturaCartoes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(32px, 4vw, 64px);
   padding: clamp(72px, 12vh, 140px) var(--margem) 0;
 }
@@ -913,7 +913,7 @@
 }
 .cartaoTitulo {
   margin: 0;
-  font-size: clamp(28px, 2.6vw, 40px);
+  font-size: clamp(24px, 2.1vw, 34px);
   line-height: 0.98;
   font-weight: 800;
   font-variation-settings: "wdth" 86;
@@ -926,6 +926,11 @@
   font-size: 17px;
   line-height: 1.55;
   color: #3a3c40;
+}
+@media (max-width: 1023px) {
+  .estruturaCartoes {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 @media (max-width: 767px) {
   .estruturaCartoes {
@@ -1280,14 +1285,28 @@
   letter-spacing: -0.01em;
   color: var(--tinta);
 }
-.contatoCanal:hover strong,
-.contatoUnidade:hover strong {
+.contatoCanal:hover strong {
   color: var(--ouro);
 }
+.contatoTelefone {
+  justify-self: start;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--tinta);
+  border-bottom: 1px solid var(--linha);
+}
+.contatoTelefone:hover {
+  color: var(--ouro);
+  border-color: currentColor;
+}
 .contatoMapa {
+  justify-self: start;
   font-size: 14px;
   font-weight: 600;
   color: var(--tinta);
+}
+.contatoMapa:hover {
+  color: var(--ouro);
 }
 .rodape {
   display: flex;

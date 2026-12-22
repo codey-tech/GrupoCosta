@@ -135,6 +135,11 @@ export default function FunerariaPage() {
           <p key={u.cidade}>
             {u.tipo}: {u.endereco}
             {u.referencia ? `, ${u.referencia}` : ""}, {u.cidade}/RS.
+            {u.telefone && (
+              <>
+                {" "}Telefone: <a href={u.telefoneHref}>{u.telefone}</a>.
+              </>
+            )}
           </p>
         ))}
         <h2>Contato</h2>
@@ -463,24 +468,29 @@ export default function FunerariaPage() {
               <span className={s.etiqueta}>WhatsApp · só mensagens</span>
               <strong>{CONTATO.whatsappNumero}</strong>
             </a>
+            {/* Cartão com dois links (mapa e telefone), por isso não é um <a>
+                inteiro: link dentro de link não existe. */}
             {UNIDADES.map((u) => (
-              <a
-                key={u.cidade}
-                href={u.mapsHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={s.contatoUnidade}
-                data-cartao
-              >
+              <div key={u.cidade} className={s.contatoUnidade} data-cartao>
                 <span className={s.etiqueta}>
                   {u.tipo} · {u.cidade}
                 </span>
                 <strong>{u.endereco}</strong>
                 {u.referencia && <span>{u.referencia}</span>}
-                <span className={s.contatoMapa}>
+                {u.telefone && (
+                  <a href={u.telefoneHref} className={s.contatoTelefone}>
+                    {u.telefone}
+                  </a>
+                )}
+                <a
+                  href={u.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={s.contatoMapa}
+                >
                   Abrir no mapa <span aria-hidden="true">↗</span>
-                </span>
-              </a>
+                </a>
+              </div>
             ))}
           </div>
 

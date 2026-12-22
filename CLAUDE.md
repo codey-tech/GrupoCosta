@@ -54,6 +54,7 @@ Não unifique. Estão separados de propósito, em `src/lib/whatsapp.js`.
 | Unidade | Voz | WhatsApp |
 |---|---|---|
 | Funerária | `0800 000 4356` | `(51) 98121-1131` — **só WhatsApp, não atende ligação** |
+| Funerária — coroas | — | `(51) 99721-1151` (`WHATSAPP_COROAS`), o de Taquari |
 | Ambulâncias | `0800 000 4356` (emergência) + `(51) 2129-4040` (suporte) | número geral |
 | Plano | `(51) 2129-4040` (central) + `0800 000 4356` (emergência 24h) | número geral |
 | Demais | — | `WHATSAPP_NUMBER` (`555121294040`) |
@@ -104,12 +105,17 @@ No celular, uma barra fixa com Ligar 0800 + WhatsApp aparece depois do hero.
   cima (`padding-top: .16em`) porque com entrelinha 0.84 cortavam o acento
   de HISTÓRIA e É ÚNICA.
 - `Coroas.jsx`: a fita é branca com letras douradas, **na diagonal**, como
-  nas fotos do catálogo. Sem preço e sem prazo.
+  nas fotos do catálogo. Sem preço e sem prazo. O pedido vai para o
+  WhatsApp de Taquari **(51) 99721-1151** (`WHATSAPP_COROAS`), confirmado em
+  22/dez — não para o 98121-1131.
 - **Filial em Nova Santa Rita** confirmada pelo cliente (21/dez); endereço da
-  página que a bio do Instagram linka. No texto do catálogo, só a lista de
-  filiais foi atualizada.
-- O Instagram traz **(51) 99721-1151** para coroas/arranjos (e um site de
-  terceiros fala em "31 anos"). Nada disso entrou. Ver Pendências.
+  página que a bio do Instagram linka.
+- **Correções do diretor (Maicon, 22/dez):** são **31 anos** (o catálogo
+  dizia 30); telefones por unidade — Taquari **(51) 99721-1151**, Nova Santa
+  Rita **(51) 99635-2070** — nos cartões de contato, com `tel:`; existe o
+  **Memorial de Nova Santa Rita** (Estrutura, só o nome); a foto da copa foi
+  trocada pela que ele mandou; a das urnas foi recortada para tirar as roupas
+  da prateleira de baixo. Originais em `_anterior/funeraria-fotos/`.
 - Versões anteriores: `_anterior/funeraria/` (o livro) e
   `_anterior/funeraria-vigilia/` (a vela).
 
@@ -489,15 +495,15 @@ antes do consentimento — o que contradizia o banner. Não volte a usar
 
 ## Pendências conhecidas
 
-- **Funerária — confirmar com o cliente** o número **(51) 99721-1151**
-  (bio e posts de coroas; é o mesmo da fachada): se for ele o das coroas, o
-  compositor deve mandar para lá, não para o 98121-1131. E "30" vs. "31 anos".
+- **Funerária — Nova Santa Rita:** o telefone veio do diretor como
+  "51 9635-2070" (um 9 a menos); usado o (51) 99635-2070 da placa da
+  fachada. Faltam foto e descrição do Memorial de Nova Santa Rita.
 - **Aprovar** as novas Funerária, Memorial e Memórias de 4 Patas.
 - **Memorial Faxinal dos Pacheco**: entra na Estrutura da Funerária só com o
   nome. Falta foto e descrição. Não escreva uma descrição genérica.
-- **A fachada diz "DESDE 1995"** e traz **(51) 997 211 151** — o mesmo da bio do
-  Instagram, mas diverge do WhatsApp `98121-1131` usado no site.
-  Nenhum dos dois foi usado e a foto da fachada segue fora da página.
+- **A fachada diz "DESDE 1995"** — não usado (seria ano de fundação; o site
+  diz "há 31 anos", confirmado pelo diretor). A foto da fachada segue fora
+  da página.
 - `velorio.webp` e `fachada.webp` seguem sem uso em `/public/funeraria`.
 - Fotos das urnas pet (`pet-cachorro`, `pet-gato`) aguardam aprovação para o
   Memórias de 4 Patas.

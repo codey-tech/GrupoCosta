@@ -10,6 +10,10 @@ export const WHATSAPP_NUMBER = "555121294040";
  */
 export const WHATSAPP_FUNERARIA = "5551981211131";
 
+// Pedidos de coroa da Funerária vão para Taquari, (51) 99721-1151 — o número
+// que os posts de coroas usam. Confirmado pelo cliente em 22/dez/2026.
+export const WHATSAPP_COROAS = "5551997211151";
+
 /**
  * Monta um link wa.me válido, com mensagem pré-preenchida opcional.
  * O número DEVE incluir o DDI 55.
