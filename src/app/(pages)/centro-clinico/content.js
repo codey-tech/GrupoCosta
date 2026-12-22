@@ -6,13 +6,12 @@
 // endereço.
 //
 // FICOU DE FORA de propósito:
-//  · "+10 Especialidades" — o corpo clínico listado tem 8 especialidades.
+//  · "+10 Especialidades" — o corpo clínico listado tem 9 especialidades.
 //  · Adjetivos de vitrine sem dado ("altamente capacitados", "tecnologia
 //    médica confiável").
 //
-// PENDENTE: há uma foto nova em /public/profissionais/thereana.webp, sem nome
-// completo nem especialidade em fonte alguma. Não entra até o cliente
-// mandar os dados.
+// Dra. Thereana, Dermatologia, foto /profissionais/thereana.webp: incluída
+// em 22/dez/2026 a pedido do cliente. O sobrenome não foi informado.
 import { whatsappLink, WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 
 export const CONTATO = {
@@ -111,6 +110,7 @@ export const PROFISSIONAIS = [
   { nome: "Dra. Jessica Litran", especialidade: "Ginecologia", foto: "/profissionais/jessica.webp" },
   { nome: "Dra. Caroline Luchese", especialidade: "Neurologia", foto: "/profissionais/caroline.webp" },
   { nome: "Dr. Luiz Augusto", especialidade: "Psiquiatria", foto: "/profissionais/luiz.webp" },
+  { nome: "Dra. Thereana", especialidade: "Dermatologia", foto: "/profissionais/thereana.webp" },
 ];
 
 /** Preferência de horário de quem pede — não é agenda da clínica. */

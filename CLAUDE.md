@@ -347,7 +347,7 @@ A página é feita da arquitetura da própria clínica:
 Identidade mantida: papel `#FDF9EE`, tinta `#1C1C15`, Geist leve com segunda
 linha pesada e itálica; luz quente `#f2c58a` só como brilho. A foto da parede
 em alta está em `/public/profissionais/hero2.webp` (foi onde ela chegou).
-Ficou de fora: "+10 Especialidades" (o corpo clínico tem 8). Versões
+Ficou de fora: "+10 Especialidades" (o corpo clínico tem 9). Versões
 anteriores em `_anterior/`.
 
 ### Demais rotas
@@ -501,8 +501,8 @@ antes do consentimento — o que contradizia o banner. Não volte a usar
 - `velorio.webp` e `fachada.webp` seguem sem uso em `/public/funeraria`.
 - Fotos das urnas pet (`pet-cachorro`, `pet-gato`) aguardam aprovação para o
   Memórias de 4 Patas.
-- `/public/profissionais/thereana.webp`: foto nova sem nome completo nem
-  especialidade. Não entra no corpo clínico até o cliente mandar os dados.
+- Dra. Thereana (Dermatologia) entrou no corpo clínico em 22/dez/2026, a
+  pedido do cliente. O sobrenome não foi informado.
 - Falta o vetor do logotipo completo da Funerária.
 - **Preços do Plano precisam de confirmação comercial** antes de qualquer
   publicação: mensalidades, taxa de adesão, limites de dependentes e valores de
