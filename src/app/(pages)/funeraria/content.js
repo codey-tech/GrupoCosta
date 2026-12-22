@@ -9,8 +9,9 @@
 // endereço vem da página que a bio do Instagram linka
 // (vivernovasantarita.com.br/p/funeraria).
 //
-// O Instagram também traz o número (51) 99721-1151 (coroas e arranjos). Ele
-// NÃO entra sem confirmação: diverge do WhatsApp 98121-1131 usado no site.
+// Correções do diretor (Maicon, 22/dez/2026): são 31 anos, não 30; telefone
+// de Taquari (51) 99721-1151 e de Nova Santa Rita (51) 99635-2070; existe
+// também o Memorial de Nova Santa Rita.
 import {
   whatsappLink,
   WHATSAPP_MESSAGES,
@@ -34,15 +35,16 @@ export const CONTATO = {
 
 /**
  * Frases do catálogo, inteiras. A primeira é a assinatura da marca; as
- * outras duas são a apresentação da empresa. "Há 30 anos" é como o catálogo
- * diz: NUNCA converta em ano de fundação ("desde 1995" já foi inventado aqui).
+ * outras duas são a apresentação da empresa. "Há 31 anos" foi corrigido pelo
+ * diretor (o catálogo dizia 30). NUNCA converta em ano de fundação ("desde
+ * 1995" já foi inventado aqui) — o número envelhece, o ano não seria fonte.
  */
 export const FRASE_MARCA = "Estamos ao seu lado em todos os momentos.";
 
-// Texto do catálogo; só a lista de filiais foi atualizada (Nova Santa Rita,
-// confirmada pelo cliente em 21/dez/2026).
+// Texto do catálogo; atualizados os anos (31, pelo diretor em 22/dez/2026) e
+// a lista de filiais (Nova Santa Rita, confirmada em 21/dez/2026).
 export const APRESENTACAO = [
-  "A Funerária Costa está há 30 anos no mercado, oferecendo serviços funerários com excelência, respeito e dedicação.",
+  "A Funerária Costa está há 31 anos no mercado, oferecendo serviços funerários com excelência, respeito e dedicação.",
   "Com matriz em Taquari e filiais em Tabaí e Nova Santa Rita, nossa missão é proporcionar apoio e cuidado em momentos difíceis, garantindo homenagens dignas e personalizadas para os entes queridos.",
 ];
 
@@ -80,6 +82,8 @@ export const UNIDADES = [
     tipo: "Matriz",
     endereco: "Rua 14 de Julho, 30",
     referencia: "Em frente ao Hospital São José",
+    telefone: "(51) 99721-1151",
+    telefoneHref: "tel:+5551997211151",
     mapsHref:
       "https://www.google.com/maps/search/?api=1&query=Rua+14+de+Julho,+30,+Taquari+RS",
   },
@@ -88,6 +92,7 @@ export const UNIDADES = [
     tipo: "Filial",
     endereco: "R. Vinte e Oito de Dezembro, 333",
     referencia: null,
+    telefone: null,
     mapsHref:
       "https://www.google.com/maps/search/?api=1&query=Rua+Vinte+e+Oito+de+Dezembro,+333,+Tabaí+RS",
   },
@@ -96,6 +101,11 @@ export const UNIDADES = [
     tipo: "Filial",
     endereco: "Rua Dr. Lourenço Zaccaro, 1091",
     referencia: null,
+    // O diretor passou "51 9635-2070", com um 9 a menos; a placa da fachada
+    // (foto da sede no Instagram) traz 51 99635-2070, que é o formato de
+    // celular. Confirmar se ficar alguma dúvida.
+    telefone: "(51) 99635-2070",
+    telefoneHref: "tel:+5551996352070",
     mapsHref:
       "https://www.google.com/maps/search/?api=1&query=Rua+Dr.+Lourenço+Zaccaro,+1091,+Nova+Santa+Rita+RS",
   },
@@ -156,7 +166,7 @@ export const CUIDADOS = [
     titulo: "Serviço de copa",
     nota: "Durante o velório",
     foto: "/funeraria/copa.webp",
-    alt: "Bancada da copa com pães e café servidos.",
+    alt: "Copa com bancada, xícaras, cesta de biscoitos e sucos, e máquina de café.",
     texto:
       "Copa disponível ao longo de toda a cerimônia, para a família e para quem vem prestar homenagem.",
   },
@@ -224,6 +234,17 @@ export const ESTRUTURAS = [
   },
   {
     n: "02",
+    titulo: "Memorial de Nova Santa Rita",
+    tipo: "Memorial",
+    // Confirmado pelo diretor (22/dez/2026). Só o nome: sem texto e sem foto
+    // até chegarem — o componente cai no placeholder.
+    texto: null,
+    src: null,
+    alt: "Memorial de Nova Santa Rita.",
+    pendente: "Foto e descrição a confirmar com o cliente",
+  },
+  {
+    n: "03",
     titulo: "Memorial Faxinal dos Pacheco",
     tipo: "Capela",
     // SEM TEXTO DESCRITIVO ATÉ O CLIENTE CONFIRMAR. Não escreva aqui o que a
@@ -235,7 +256,7 @@ export const ESTRUTURAS = [
     pendente: "Foto e descrição a confirmar com o cliente",
   },
   {
-    n: "03",
+    n: "04",
     titulo: "Veículos para translado",
     tipo: "Frota",
     texto:
