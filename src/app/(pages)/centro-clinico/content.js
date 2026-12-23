@@ -6,7 +6,7 @@
 // endereço.
 //
 // FICOU DE FORA de propósito:
-//  · "+10 Especialidades" — o corpo clínico listado tem 9 especialidades.
+//  · "+10 Especialidades" — o corpo clínico listado tem 8 especialidades.
 //  · Adjetivos de vitrine sem dado ("altamente capacitados", "tecnologia
 //    médica confiável").
 //
@@ -105,7 +105,6 @@ export const PROFISSIONAIS = [
   { nome: "Dr. Anderson Silveira", especialidade: "Clínica Geral", foto: "/profissionais/anderson.webp" },
   { nome: "Dra. Lívia Morsch", especialidade: "Otorrinolaringologia", foto: "/profissionais/livia.webp" },
   { nome: "Dr. Giuliano Chagas", especialidade: "Traumatologia e Ortopedia", foto: "/profissionais/giuliano.webp" },
-  { nome: "Dra. Mariana Bellonci", especialidade: "Endocrinologia", foto: "/profissionais/mariana.webp" },
   { nome: "Dr. Guilherme Vogt", especialidade: "Cardiologia", foto: "/profissionais/guilherme.webp" },
   { nome: "Dra. Jessica Litran", especialidade: "Ginecologia", foto: "/profissionais/jessica.webp" },
   { nome: "Dra. Caroline Luchese", especialidade: "Neurologia", foto: "/profissionais/caroline.webp" },
