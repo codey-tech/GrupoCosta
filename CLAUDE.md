@@ -353,7 +353,7 @@ A página é feita da arquitetura da própria clínica:
 Identidade mantida: papel `#FDF9EE`, tinta `#1C1C15`, Geist leve com segunda
 linha pesada e itálica; luz quente `#f2c58a` só como brilho. A foto da parede
 em alta está em `/public/profissionais/hero2.webp` (foi onde ela chegou).
-Ficou de fora: "+10 Especialidades" (o corpo clínico tem 9). Versões
+Ficou de fora: "+10 Especialidades" (o corpo clínico tem 8). Versões
 anteriores em `_anterior/`.
 
 ### Demais rotas
